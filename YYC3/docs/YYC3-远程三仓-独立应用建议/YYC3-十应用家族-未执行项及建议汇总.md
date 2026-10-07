@@ -94,6 +94,18 @@
 - 并行施工提示：gateway 结构存在会话间微变动（lib 路径一次性解析失败后自愈）——三新应用施工窗口期，跨会话接手前必做范式 29 即时快照。
 - **P1 清理批执行记录（2026-10-07 本会话）**：三应用死簇清理后回归全绿——DH 331/0（-音乐簇）/ CD 2624/0（-音乐语音簇，故 2907→2624 属测试伴生删除净减）/ Gateway 3291/0；三应用 tsc 全 0、build 全过、dev 3228/3229/3227 全 200 标题正确。家族红线待 V2 链式终验正式刷新。**发现：CD vite 注释端口曾残留 3220（实际 port:3229 正确），已修正注释；端口冒烟须以 vite 实起端口为准（曾被占用递增至 3231 造成一次误读）。**
 
+## 八、全量同步包（2026-10-07 · yyc3-77 → yyc3-22）
+
+> 远程 github.com/YYC-Cube/YYC3-APPS 已由用户手动关闭（`git ls-remote` 返回 Repository not found），本地 a1942ca 成为**唯一完整副本**；按用户指令打成 zip 走 Tailscale 同步至主开发机 yyc3-22。
+
+- **包**：`/Users/my/YYC3-APPS-sync-20261007.zip`（959 MB · 9,325 文件 · zip 完整性 `unzip -t` 零错误）
+- **SHA256**：`4bd2dc6528f64399e5d247935dc3acd8284123961936218c8ea9e5fbe31f61bc`（同目录 `.sha256` 伴随文件）
+- **包含**：十应用源码 + docs 全量（总纲附录 E/E-1~E-8、审核认证报告、本活清单）+ YYC3/public + **`.git` 完整历史（a1942ca）** + SYNC-MANIFEST-20261007.md 随包说明
+- **排除**：node_modules / dist / coverage（可重建）、`_archive/`（3.4G 源四副本按约定仅存 yyc3-77）、`.env*` / `*.log` / `.DS_Store`
+- **yyc3-22 端拉取**：`rsync -avzP my@100.98.206.18:"/Users/my/YYC3-APPS-sync-20261007.zip*" ~/Downloads/`
+- **关键件抽验在包内已核对**：.git/HEAD=main、gateway registry-api/canary-api/playground-chat、music 与 ai-family 的 VoiceCommandParser 均在包内
+- **补记（同日）**：yyc3-22 已直接从 GitHub 克隆成功（`git clone git@github.com:YYC-Cube/YYC3-APPS.git`，主开发机 SSH 通道仍可访问已转私有的仓库）——克隆所得 a1942ca 与本机唯一副本**同代码**（推送时工作树干净，gateway E1-E4 / music VCP / cte 推广等全部成果均含在 a1942ca 内）；959MB 大 zip 对 yyc3-22 无增量，仅作 yyc3-77 本地备份冗余。**真正需要同步的只有 launchd 适配脚本**：`YYC3/deploy/launchd/setup-yyc3-launchd.sh`（生成自 yyc3-77 实况十 plist，路径自适配 ~/YYC3-APPS，node 自动探测，默认先构建十应用再装载+冒烟 3620-3629）。`deploy/server.mjs` ×10 已随 a1942ca 入库，克隆自含。mlx-server（com.yyc3.mlx-server :8081）属 yyc3-77 本机模型栈，不在迁移范围。本提交（67a8433）后本地领先已关闭 origin 1 个提交，属预期。
+
 ---
 
 <div align="center">**YanYuCloudCube · YYC³ Family** —— 云枢矩阵，智联万物 · YYC³® / YanYuCloudCube® 注册商标 · © 2026</div>
