@@ -105,6 +105,7 @@
 - **yyc3-22 端拉取**：`rsync -avzP my@100.98.206.18:"/Users/my/YYC3-APPS-sync-20261007.zip*" ~/Downloads/`
 - **关键件抽验在包内已核对**：.git/HEAD=main、gateway registry-api/canary-api/playground-chat、music 与 ai-family 的 VoiceCommandParser 均在包内
 - **补记（同日）**：yyc3-22 已直接从 GitHub 克隆成功（`git clone git@github.com:YYC-Cube/YYC3-APPS.git`，主开发机 SSH 通道仍可访问已转私有的仓库）——克隆所得 a1942ca 与本机唯一副本**同代码**（推送时工作树干净，gateway E1-E4 / music VCP / cte 推广等全部成果均含在 a1942ca 内）；959MB 大 zip 对 yyc3-22 无增量，仅作 yyc3-77 本地备份冗余。**真正需要同步的只有 launchd 适配脚本**：`YYC3/deploy/launchd/setup-yyc3-launchd.sh`（生成自 yyc3-77 实况十 plist，路径自适配 ~/YYC3-APPS，node 自动探测，默认先构建十应用再装载+冒烟 3620-3629）。`deploy/server.mjs` ×10 已随 a1942ca 入库，克隆自含。mlx-server（com.yyc3.mlx-server :8081）属 yyc3-77 本机模型栈，不在迁移范围。本提交（67a8433）后本地领先已关闭 origin 1 个提交，属预期。
+- **追记（同日晚）**：私库对本机恢复授权（`ls-remote` 复通）；开发者文档矩阵已推送——`452d6b4` = YYC3 根 `DEVELOPERS.md` 总览（十应用↔上游仓库矩阵/端口对 322X↔362X/文档地图）+ 十应用 `apps/<app>/DEVELOPERS.md`（源码仓库/上游来源/说明文档/快速开始）+ [衔接文档](./YYC3-十应用家族-衔接文档.md)（yyc3-22 落地三步/P0-P3/设备拓扑/衔接纪律）。远程 main=452d6b4 与本地同步；launchd 脚本已随 `3f2c09a` 入库，**yyc3-22 端 `git pull` 即得，无需 rsync**。
 
 ---
 
