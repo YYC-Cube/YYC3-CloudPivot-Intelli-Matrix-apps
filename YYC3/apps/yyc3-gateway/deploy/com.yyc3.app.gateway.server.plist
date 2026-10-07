@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  YYC³ Gateway · 0379-World 控制台 — macOS LaunchAgent（开机自启 + 崩溃自愈）
+  安装: 已由远程三仓工程写入 ~/Library/LaunchAgents/com.yyc3.app.gateway.server.plist
+  管理:
+    launchctl kickstart -k gui/$(id -u)/com.yyc3.app.gateway.server   # 重启
+    launchctl bootout gui/$(id -u)/com.yyc3.app.gateway.server        # 卸载
+  日志: /Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/logs/gateway-launchd.log
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.yyc3.app.gateway.server</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/node</string>
+        <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/apps/yyc3-gateway/deploy/server.mjs</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/apps/yyc3-gateway</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PORT</key>
+        <string>3627</string>
+        <key>HOST</key>
+        <string>0.0.0.0</string>
+        <key>OLLAMA_HOST</key>
+        <string>127.0.0.1</string>
+        <key>OLLAMA_PORT</key>
+        <string>11434</string>
+        <key>GW_HOST</key>
+        <string>127.0.0.1</string>
+        <key>GW_PORT</key>
+        <string>8000</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/logs/gateway-launchd.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/logs/gateway-launchd.log</string>
+</dict>
+</plist>

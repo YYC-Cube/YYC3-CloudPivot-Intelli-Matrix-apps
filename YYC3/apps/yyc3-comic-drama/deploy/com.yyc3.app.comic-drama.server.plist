@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  YYC³ Comic Drama · 言启象限漫剧工场 — macOS LaunchAgent（开机自启 + 崩溃自愈）
+  日志: /Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/logs/comic-drama-launchd.log
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.yyc3.app.comic-drama.server</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/node</string>
+        <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/apps/yyc3-comic-drama/deploy/server.mjs</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/apps/yyc3-comic-drama</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PORT</key>
+        <string>3629</string>
+        <key>HOST</key>
+        <string>0.0.0.0</string>
+        <key>OLLAMA_HOST</key>
+        <string>127.0.0.1</string>
+        <key>OLLAMA_PORT</key>
+        <string>11434</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/logs/comic-drama-launchd.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/logs/comic-drama-launchd.log</string>
+</dict>
+</plist>

@@ -1,0 +1,47 @@
+{
+  "name": "YYC³ AI Family · 八魂归一的家庭智能中枢",
+  "short_name": "AI Family",
+  "description": "YYC³ AI Family — 八位 AI 家人陪伴的家庭智能中枢：家族/规划/学习/音乐/语音/数据中心，本地闭环",
+  "theme_color": "#060e1f",
+  "background_color": "#060e1f",
+  "display": "standalone",
+  "orientation": "any",
+  "scope": "/",
+  "start_url": "/",
+  "id": "/",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "yyc3-icons/Web%20App/android-chrome-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/android-chrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/android-chrome-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/favicon-16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

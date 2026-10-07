@@ -1,0 +1,47 @@
+{
+  "name": "YYC³ Comic Drama · 言启象限漫剧工场",
+  "short_name": "Comic Drama",
+  "description": "YYC³ Comic Drama — 八拟人 Agent（ReAct-C 九步闭环）驱动的「小说→分镜→图像→视频→成片→运营」工业化漫剧生产线控制面",
+  "theme_color": "#060e1f",
+  "background_color": "#060e1f",
+  "display": "standalone",
+  "orientation": "any",
+  "scope": "/",
+  "start_url": "/",
+  "id": "/",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "yyc3-icons/Web%20App/android-chrome-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/android-chrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/android-chrome-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/favicon-16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YYC³ 模型资产矩阵 · YYC³</title>
+<meta name="description" content="统一纳管本地盘、Max 高速盘与 yyc3-45 NAS 三节点的全部模型权重 —— 自研 Family、Qwen / DeepSeek / GLM / MiniMax 全家桶与多模态、语音、图像、RAG 组件，路径可复制、容量可核算、状态可追踪。" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='url(%23g)'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='13' font-weight='700' font-family='sans-serif' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E" />
+<script>if(localStorage.getItem("yyc3models-theme")==='light'){document.documentElement.classList.add('light');}</script>
+<style>
+
+:root{--bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a2e;--surface:rgba(255,255,255,.03);--surface-hover:rgba(255,255,255,.06);--border:rgba(255,255,255,.08);--border-hover:rgba(255,255,255,.15);--text:#f1f1f6;--text2:rgba(255,255,255,.65);--text3:rgba(255,255,255,.35);--accent-v:#8b5cf6;--accent-c:#06b6d4;--accent-e:#22c55e;--accent-r:#ef4444;--accent-o:#f59e0b;--accent-p:#ec4899;--radius:14px;--radius-sm:8px;--shadow:0 4px 24px rgba(0,0,0,.3);--font:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;--font-mono:'SF Mono','Fira Code','Cascadia Code','JetBrains Mono','Consolas',monospace}
+.light{--bg:#f5f5f0;--bg2:#e8e8e3;--bg3:#ddd;--surface:rgba(0,0,0,.02);--surface-hover:rgba(0,0,0,.05);--border:rgba(0,0,0,.08);--border-hover:rgba(0,0,0,.15);--text:#1a1a2e;--text2:rgba(0,0,0,.55);--text3:rgba(0,0,0,.3);--shadow:0 4px 24px rgba(0,0,0,.08)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden}
+::selection{background:rgba(139,92,246,.3);color:#fff}
+html{scroll-behavior:smooth}
+:focus-visible{outline:2px solid var(--accent-c);outline-offset:2px}
+.sb-nav::-webkit-scrollbar,.modal-body::-webkit-scrollbar{width:6px;height:6px}
+.sb-nav::-webkit-scrollbar-thumb,.modal-body::-webkit-scrollbar-thumb{background:var(--border-hover);border-radius:3px}
+.sb-nav{scrollbar-width:thin;scrollbar-color:var(--border-hover) transparent}
+.app{display:flex;min-height:100vh}
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99}
+.sidebar{width:280px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;transition:transform .3s ease}
+.sidebar.hidden{transform:translateX(-100%)}
+.sb-header{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.sb-logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
+.sb-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent-v),var(--accent-c));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--font-mono);color:#fff}
+.sb-logo-text{font-size:15px;font-weight:700;color:var(--text)}
+.sb-logo-sub{font-size:10px;color:var(--text3);letter-spacing:1px}
+.sb-search{margin:12px 16px;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;gap:8px;transition:.2s}
+.sb-search:focus-within{border-color:var(--accent-v)}
+.sb-search input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:13px}
+.sb-search input::placeholder{color:var(--text3)}
+.sb-search svg{width:14px;height:14px;color:var(--text3);flex-shrink:0}
+.sb-progress{margin:0 16px 12px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border)}
+.sb-progress-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sb-progress-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3)}
+.sb-progress-pct{font-size:11px;font-weight:700;color:var(--accent-v)}
+.sb-progress-bar{height:4px;border-radius:2px;background:var(--border);overflow:hidden;margin-bottom:4px}
+.sb-progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent-v),var(--accent-c));transition:width .6s ease}
+.sb-progress-count{font-size:10px;color:var(--text3)}
+.sb-nav{flex:1;overflow-y:auto;padding:4px 8px 24px}
+.sb-group{margin-bottom:6px}
+.sb-group-title{display:flex;align-items:center;gap:7px;padding:8px 10px;font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.4px;cursor:pointer;border-radius:6px;user-select:none}
+.sb-group-title:hover{color:var(--text);background:var(--surface)}
+.sb-group-title .sgi{font-size:13px}
+.sb-group-title .sgc{margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text3)}
+.sb-items{display:none}
+.sb-group.open .sb-items{display:block}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 26px;font-size:12px;color:var(--text2);cursor:pointer;border-radius:6px;white-space:nowrap;overflow:hidden}
+.sb-item:hover{background:var(--surface);color:var(--text)}
+.sb-item.active{background:rgba(139,92,246,.14);color:var(--text)}
+.sb-item .dot{width:6px;height:6px;border-radius:50%;border:1.4px solid var(--text3);flex-shrink:0}
+.sb-item.done .dot{background:var(--accent-e);border-color:var(--accent-e)}
+.sb-item .snm{overflow:hidden;text-overflow:ellipsis;font-family:var(--font-mono);font-size:10.5px}
+.main{margin-left:280px;flex:1;min-width:0}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 24px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.topbar-title .tt-main{font-size:14px;font-weight:700}
+.topbar-title .tt-sub{font-size:10.5px;color:var(--text3)}
+.topbar-search{position:relative;display:flex;align-items:center}
+.topbar-search input{width:260px;padding:8px 12px 8px 34px;background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:12.5px;outline:none;transition:.2s}
+.topbar-search input:focus{border-color:var(--accent-v);width:300px}
+.topbar-search input::placeholder{color:var(--text3)}
+.topbar-search .ts-icon{position:absolute;left:12px;font-size:12px}
+.topbar-spacer{flex:1}
+.topbar-time{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;color:var(--text3)}
+.topbar-time .tt-dot{width:7px;height:7px;border-radius:50%;background:var(--accent-e);box-shadow:0 0 8px var(--accent-e);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.btn-menu,.btn-theme,.btn-share{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.btn-menu{display:none}
+.btn-menu:hover,.btn-theme:hover,.btn-share:hover{color:var(--text);border-color:var(--border-hover)}
+.btn-menu svg,.btn-theme svg,.btn-share svg{width:16px;height:16px}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.btn-action{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.btn-action:hover{color:var(--text);border-color:var(--border-hover)}
+.btn-action.btn-danger:hover{color:var(--accent-r);border-color:var(--accent-r)}
+.btn-action svg{width:15px;height:15px}
+.progress-actions{display:flex;gap:4px}
+.dashboard{padding:32px 32px 80px;max-width:1500px}
+.dash-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:20px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);color:var(--accent-v);font-size:11.5px;font-weight:600;margin-bottom:16px}
+.dash-badge svg{width:13px;height:13px}
+.dash-title{font-size:30px;font-weight:800;letter-spacing:-.5px;margin-bottom:10px;background:linear-gradient(135deg,var(--text) 30%,var(--text2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.dash-desc{font-size:13.5px;color:var(--text2);line-height:1.7;max-width:920px}
+.dash-note{margin-top:14px;padding:11px 15px;border-radius:var(--radius-sm);background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.22);font-size:12px;color:var(--text2);line-height:1.65}
+.dash-note b{color:var(--accent-c)}
+.dash-stats{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.stat-card{padding:12px 18px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.stat-icon{font-size:18px}
+.stat-num{font-size:20px;font-weight:700;font-family:var(--font-mono)}
+.stat-label{font-size:11px;color:var(--text2)}
+.filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:26px 0 10px}
+.filter-bar.fb2{margin-top:12px}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:12px;cursor:pointer;transition:.2s;font-weight:500;display:inline-flex;align-items:center;gap:5px}
+.filter-btn:hover{border-color:var(--border-hover);color:var(--text)}
+.filter-btn.active{color:#fff}
+.filter-btn .fcount{font-family:var(--font-mono);font-size:10px;opacity:.75}
+.cat-section{margin:26px 0 36px;scroll-margin-top:84px}
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cat-icon{font-size:20px}
+.cat-name{font-size:16px;font-weight:600}
+.cat-count{font-size:12px;color:var(--text3);font-family:var(--font-mono)}
+.cat-desc{font-size:11.5px;color:var(--text3)}
+.cat-line{flex:1;height:1px;background:var(--border)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.m-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:17px 17px 15px;cursor:pointer;transition:all .25s ease;position:relative;overflow:hidden;animation:fadeUp .4s ease both;display:flex;flex-direction:column}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.m-card:hover{transform:translateY(-2px);border-color:var(--border-hover);box-shadow:var(--shadow)}
+.gc-bar{position:absolute;top:0;left:0;right:0;height:3px;opacity:.9}
+.gc-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:9px}
+.gc-icon{width:38px;height:38px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.gc-info{flex:1;min-width:0}
+.gc-title{font-size:13.5px;font-weight:600;margin-bottom:2px;line-height:1.35;padding-right:20px}
+.gc-title-en{font-size:10.5px;color:var(--text3);font-family:var(--font-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-check{position:absolute;top:13px;right:13px;width:20px;height:20px;border-radius:50%;border:1.6px solid var(--border-hover);display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:.2s}
+.m-card.done .gc-check{background:var(--accent-e);border-color:var(--accent-e);color:#fff}
+.gc-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+.pill{font-size:10px;padding:2px 8px;border-radius:5px;font-weight:600;letter-spacing:.2px}
+.pill-vendor{background:rgba(255,255,255,.07);color:var(--text2);border:1px solid var(--border)}
+.pill-star{background:rgba(245,158,11,.14);color:#f59e0b}
+.pill-size{background:rgba(6,182,212,.12);color:var(--accent-c);font-family:var(--font-mono)}
+.pill-warn{background:rgba(239,68,68,.13);color:var(--accent-r)}
+.pill-hot{background:rgba(139,92,246,.15);color:var(--accent-v)}
+.pill-loc{font-weight:700}
+.pill-local{background:rgba(34,197,94,.13);color:var(--accent-e)}
+.pill-max{background:rgba(245,158,11,.13);color:var(--accent-o)}
+.pill-nas{background:rgba(99,102,241,.14);color:#818cf8}
+.gc-desc{font-size:12px;color:var(--text2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.gc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px;padding-top:10px;border-top:1px dashed var(--border)}
+.gc-tag{font-size:10px;color:var(--text3);padding:1px 7px;border-radius:4px;background:var(--surface-hover)}
+.empty-state{padding:70px 20px;text-align:center;color:var(--text3)}
+.empty-state .es-icon{font-size:42px;margin-bottom:14px}
+.empty-state .es-text{font-size:14px}
+/* 详情页 */
+.guide-detail{display:none;padding:26px 32px 90px;max-width:1080px}
+.guide-detail.active{display:block;animation:fadeUp .35s ease}
+.detail-back{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:12px;cursor:pointer;margin-bottom:22px;transition:.2s}
+.detail-back:hover{color:var(--text);border-color:var(--border-hover)}
+.detail-hero{position:relative;border:1px solid var(--border);border-radius:16px;padding:26px 26px 22px;background:var(--surface);overflow:hidden;margin-bottom:22px}
+.detail-hero .dh-bar{position:absolute;top:0;left:0;right:0;height:4px}
+.dh-top{display:flex;gap:16px;align-items:flex-start}
+.dh-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:27px;flex-shrink:0}
+.dh-main{flex:1;min-width:0}
+.dh-title{font-size:23px;font-weight:800;letter-spacing:-.3px;line-height:1.25;margin-bottom:4px}
+.dh-mono{font-family:var(--font-mono);font-size:12px;color:var(--text3);margin-bottom:10px;word-break:break-all}
+.dh-pills{display:flex;gap:7px;flex-wrap:wrap}
+.dh-mark{flex-shrink:0;padding:8px 16px;border-radius:20px;border:1px solid var(--accent-e);background:transparent;color:var(--accent-e);font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.dh-mark.done{background:var(--accent-e);color:#08120b}
+.detail-desc{font-size:13.5px;line-height:1.75;color:var(--text2);margin-top:16px;padding-top:15px;border-top:1px dashed var(--border)}
+.sec{margin-bottom:18px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}
+.sec-head{display:flex;align-items:center;gap:9px;padding:13px 18px;font-size:13.5px;font-weight:700;border-bottom:1px solid var(--border);background:var(--surface-hover)}
+.sec-head .sec-dot{width:8px;height:8px;border-radius:3px}
+.sec-body{padding:6px 18px 12px}
+.row{display:flex;gap:14px;padding:11px 0;border-bottom:1px dashed var(--border);font-size:12.8px;line-height:1.65}
+.row:last-child{border-bottom:none}
+.row-k{width:138px;flex-shrink:0;color:var(--text3);font-size:11.5px;font-weight:600;padding-top:1px}
+.row-v{flex:1;min-width:0;color:var(--text)}
+.row-copy{display:flex;align-items:flex-start;gap:8px}
+.copy-btn{flex-shrink:0;margin-top:1px;width:26px;height:26px;border-radius:6px;border:1px solid var(--border);background:var(--surface-hover);color:var(--text3);cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.copy-btn:hover{color:var(--accent-c);border-color:var(--accent-c)}
+.path-mono{font-family:var(--font-mono);font-size:11.5px;word-break:break-all;color:var(--accent-c)}
+.path-note{display:block;margin-top:3px;font-size:11px;color:var(--text3);font-family:var(--font)}
+.loc-flag{display:inline-block;margin-right:5px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:24px}
+.modal-overlay.active{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--border-hover);border-radius:16px;width:100%;max-width:440px;overflow:hidden}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.modal-head h3{font-size:14.5px}
+.modal-close{background:none;border:none;color:var(--text3);font-size:15px;cursor:pointer;width:30px;height:30px;border-radius:6px}
+.modal-close:hover{color:var(--text);background:var(--surface-hover)}
+.modal-body{padding:20px;font-size:12.5px;color:var(--text2);line-height:1.7}
+.modal-body .m-actions{display:flex;gap:10px;margin-top:18px}
+.modal-body .m-actions button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12.5px;cursor:pointer}
+.modal-body .m-actions button.danger{border-color:var(--accent-r);color:var(--accent-r)}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg3);color:var(--text);border:1px solid var(--border-hover);padding:10px 20px;border-radius:24px;font-size:12.5px;opacity:0;pointer-events:none;transition:.3s;z-index:300;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.show{transform:none}.sb-overlay.show{display:block}.main{margin-left:0}.topbar-search input{width:150px}.topbar-search input:focus{width:170px}.card-grid{grid-template-columns:1fr}.dash-title{font-size:22px}.topbar-time{display:none}.btn-share{display:none}.btn-menu{display:flex}.dashboard,.guide-detail{padding:22px 16px 70px}.row{flex-direction:column;gap:4px}.row-k{width:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <div class="sb-overlay" id="sbOverlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-header">
+      <a class="sb-logo" href="#" onclick="showDashboard();return false;">
+        <div class="sb-logo-icon" id="sbLogoIcon">Y3</div>
+        <div><div class="sb-logo-text" id="sbLogoText"></div><div class="sb-logo-sub" id="sbLogoSub"></div></div>
+      </a>
+    </div>
+    <div class="sb-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="sbSearchInput" placeholder="搜索模型..." oninput="onSearch(this.value)" />
+    </div>
+    <div class="sb-progress">
+      <div class="sb-progress-header"><span class="sb-progress-label" id="sbProgLabel"></span><span class="sb-progress-pct" id="sbProgressPct">0%</span></div>
+      <div class="sb-progress-bar"><div class="sb-progress-fill" id="sbProgressFill" style="width:0%"></div></div>
+      <div class="sb-progress-count" id="sbProgressCount">0 / 0</div>
+    </div>
+    <nav class="sb-nav" id="sbNav"></nav>
+  </aside>
+  <div class="main" id="main">
+    <div class="topbar">
+      <button class="btn-menu" onclick="toggleSidebar()" aria-label="菜单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <div class="topbar-title"><div class="tt-main" id="topbarTitle"></div><div class="tt-sub" id="topbarSubtitle"></div></div>
+      <div class="topbar-search"><span class="ts-icon">🔍</span><input type="text" id="topbarSearchInput" placeholder="搜索模型 / 发布方 / 能力…" oninput="onSearch(this.value)" /></div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-time"><span class="tt-dot"></span><span id="clockDisplay">--:--:--</span></div>
+      <div class="topbar-actions">
+        <button class="btn-share" onclick="sharePage()" title="分享当前页面" aria-label="分享"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+        <div class="progress-actions">
+          <button class="btn-action" onclick="exportMarks()" title="导出标记 JSON" aria-label="导出"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+          <button class="btn-action" onclick="importMarks()" title="导入标记 JSON" aria-label="导入"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></button>
+          <button class="btn-action btn-danger" onclick="resetMarks()" title="重置全部标记" aria-label="重置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+        </div>
+        <button class="btn-theme" onclick="toggleTheme()" title="切换主题" aria-label="主题"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </div>
+    </div>
+    <div class="dashboard" id="dashboardView">
+      <div class="dash-header">
+        <div class="dash-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span id="dashCount"></span></div>
+        <h1 class="dash-title" id="dashTitle"></h1>
+        <p class="dash-desc" id="dashDesc"></p>
+        <div class="dash-note" id="dashNote"></div>
+        <div class="dash-stats" id="dashStats"></div>
+      </div>
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="filter-bar fb2" id="filterBar2"></div>
+      <div id="dashboardContent"></div>
+    </div>
+    <div class="guide-detail" id="guideDetail"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle"></h3><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body" id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json,.json" style="display:none" />
+
+<script>var CONFIG={"brand":"YYC³ Models","logo":"M³","logoSub":"言启象限 · 语枢未来","title":"YYC³ 模型资产矩阵","subtitle":"三节点模型资产作战地图","badge":"yyc3-22 / yyc3-45 实测盘点","desc":"统一纳管本地盘、Max 高速盘与 yyc3-45 NAS 三节点的全部模型权重 —— 自研 Family、Qwen / DeepSeek / GLM / MiniMax 全家桶与多模态、语音、图像、RAG 组件，路径可复制、容量可核算、状态可追踪。","note":"数据口径：2026-09-27 当日四轮 SSH 核验完成 NAS 全量盘点——根目录 12 条目 → DeepSeek/GLM/Ring/MegaStyle 逐项核验 → 全部 32 个权重目录 du -sh 实测，三节点 100% 容量可核算，无待核验 / 待实测遗留项。实测总量：本机两盘约 1.38 TB + NAS 约 8.40 TB（du 实际占用；GLM 合集含 3 个 0 字节空壳如实记 0）。API Key 等敏感信息一律不入库。","markWord":"已核验","themeKey":"yyc3models-theme","lsPrefix":"yyc3mod-","favicon":"M","stats":[{"icon":"📦","num":48,"label":"模型 / 资产卡片"},{"icon":"🌐","num":3,"label":"存储节点"},{"icon":"💾","num":"1.38 TB","label":"本机两盘实测占用"},{"icon":"🛰️","num":"8.40 TB","label":"NAS 实测权重容量"},{"icon":"⭐","num":4,"label":"自研模型资产"},{"icon":"⚠️","num":0,"label":"待核验条目"}]};var CAT_META={"yyc3":{"icon":"⭐","label":"自研微调模型","short":"自研","color":"#8b5cf6","desc":"YYC³ Family 自研权重与融合产物"},"llm":{"icon":"🧠","label":"大语言模型","short":"LLM","color":"#06b6d4","desc":"通用 / 编码 / 智能体推理"},"vlm":{"icon":"👁️","label":"多模态视觉","short":"多模态","color":"#22c55e","desc":"图文视频理解"},"image":{"icon":"🎨","label":"图像生成","short":"图像","color":"#ec4899","desc":"文生图 / 编辑 / 扩散模型"},"video":{"icon":"🎬","label":"视频生成","short":"视频","color":"#ef4444","desc":"视频生成与合成"},"voice":{"icon":"🎙️","label":"语音音频","short":"语音","color":"#f59e0b","desc":"TTS / ASR"},"embed":{"icon":"📐","label":"嵌入与重排","short":"嵌入重排","color":"#14b8a6","desc":"Embedding / Reranker"},"nlp":{"icon":"🧮","label":"NLP 与决策","short":"NLP","color":"#6366f1","desc":"分词 / System-1 决策"},"spatial":{"icon":"🗺️","label":"3D 空间重建","short":"3D","color":"#a855f7","desc":"流式三维重建"},"safety":{"icon":"🛡️","label":"安全合规","short":"安全","color":"#eab308","desc":"内容安全护栏"},"assets":{"icon":"🗂️","label":"训练与数据资产","short":"训练资产","color":"#94a3b8","desc":"Pipeline / 数据集 / 归档"}};var GROUP2={"local":{"icon":"💻","label":"yyc3-22 本地盘","root":"/Users/yanyu/models"},"max":{"icon":"⚡","label":"yyc3-22 Max 高速盘","root":"/Volumes/Max/models"},"nas":{"icon":"🛰️","label":"yyc3-45 NAS","root":"/Volume1/yyc3_hd/data"}};var MODEL_DB=[{"id":"ym-1","cats":["yyc3"],"pills":[{"t":"💻 本地盘","cls":"pill-loc pill-local"},{"t":"0.24 TB","cls":"pill-size"},{"t":"🔥 生产主力","cls":"pill-hot"}],"warn":false,"stars":0,"cat":"yyc3","hot":true,"title":"YYC³ Family Coder 14B","mono":"YYC3-Family-Coder","vendor":"YYC³ 自研 · 基座 Qwen3-14B-Instruct","tags":["14B","SFT + DPO","LoRA 融合","GGUF F16/Q4_K_M","MLX","企业内部"],"desc":"企业内部智能编程旗舰：React / Next.js + TypeScript + Tailwind 前端 UI 转代码专精。经 SFT 多轮 → DPO 偏好对齐 → LoRA 融合，v3 定型锁版，为唯一部署版本；M4 Max 主力、DGX Spark 备用。","locs":[{"g":"local","p":"/Users/yanyu/models/YYC3-Family-Coder","gb":182,"note":"HF 全量权重与版本归档"},{"g":"local","p":"/Users/yanyu/models/YYC3-Family-Coder-v3","gb":28,"note":"v3 定型 HF 权重（BF16）"},{"g":"local","p":"/Users/yanyu/models/YYC3-Family-Coder-14B-F16.gguf","gb":28,"note":"GGUF F16 全精度单文件"},{"g":"local","p":"/Users/yanyu/models/YYC3-Family-Coder-14B-Q4_K_M.gguf","gb":8.4,"note":"GGUF Q4_K_M 量化（8.4GB）"}],"sections":[{"h":"训练与评测","rows":[{"k":"偏好数据","v":"276,390 条偏好对，采样 10 万条用于 DPO 训练"},{"k":"训练规模","v":"DPO 12,250 步，偏好准确率 99.85%"},{"k":"定型版本","v":"merged-v3，2026-06-04 定型锁版"}]},{"h":"部署与约束","rows":[{"k":"运行环境","v":"M4 Max 主力（MLX 4bit 约 7GB 内存占用），DGX Spark 备用"},{"k":"推理格式","v":"HF BF16 / MLX 4bit / GGUF F16 / GGUF Q4_K_M 多形态交付"},{"k":"使用红线","v":"禁止全参数微调；仅限 YYC³ 内部使用，不对外分发"}]}]},{"id":"ym-2","cats":["yyc3"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"28 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"yyc3","title":"Family Coder merged-v3（DPO 终版）","mono":"merged-v3","vendor":"YYC³ 自研","tags":["BF16","28GB","DPO 终版","已锁版"],"desc":"Qwen3-14B 三轮迭代 DPO 终版权重，Family Coder 唯一部署版本，与本地盘 v3 / GGUF 为同一模型族的高速盘部署副本。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/merged-v3","gb":28,"note":"BF16 · 2026-06-04 锁版"}]},{"id":"ym-3","cats":["yyc3"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"28 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"yyc3","title":"Qwen3-14B YYC³ Merged（SFT 融合版）","mono":"Qwen3-14B-YYC3-merged","vendor":"YYC³ 定制","tags":["14B","SFT 融合","28GB","中间产物"],"desc":"Qwen3-14B 经 YYC³ SFT 与 LoRA 融合的中间权重，merged-v3 定型前的融合产物，保留用于回溯与对比评测。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3-14B-YYC3-merged","gb":28,"note":"BF16 融合中间版"}]},{"id":"ym-4","cats":["yyc3"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"55 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"yyc3","title":"YYC³ MLX Fusion（Apple Silicon 融合资产）","mono":"YYC3-MLX-Fusion","vendor":"YYC³ 自研","tags":["MLX","LoRA Adapter","M4 Max","55GB"],"desc":"面向 Apple Silicon 的 MLX 融合训练资产族，含基座、LoRA 适配器、v2 融合版与 Final-V3 终版四套产物，支撑 M4 Max 本地训练与推理闭环。","locs":[{"g":"max","p":"/Volumes/Max/models/YYC3-MLX-Fusion","gb":55,"note":"四套产物合计 55GB"}],"sections":[{"h":"产物目录","rows":[{"k":"base-model","v":"/Volumes/Max/models/YYC3-MLX-Fusion/base-model","copy":true},{"k":"lora-adapter","v":"/Volumes/Max/models/YYC3-MLX-Fusion/lora-adapter","copy":true},{"k":"merged-v3-mlx-v2","v":"/Volumes/Max/models/YYC3-MLX-Fusion/merged-v3-mlx-v2","copy":true},{"k":"Final-V3","v":"/Volumes/Max/models/YYC3-MLX-Fusion/YYC3-Qwen3-14B-Final-V3","copy":true}]}]},{"id":"ym-5","cats":["assets"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"💻 本地盘","cls":"pill-loc pill-local"},{"t":"35.6 GB +1 处待实测","cls":"pill-size"}],"warn":false,"stars":0,"cat":"assets","title":"YYC³ 训练工程与数据资产","mono":"training-pipeline-assets","vendor":"YYC³ 自研","tags":["SFT/DPO Pipeline","UI 转代码数据集","训练日志","验收报告"],"desc":"Family Coder 全链路训练资产：v1 工程归档（验收报告 / 版本说明 / 部署脚本 / Phase3 闭环存档）、14B 训练 pipeline、N2 DPO 产物与日志、偏好数据、UI 转代码数据集。","locs":[{"g":"max","p":"/Volumes/Max/models/YYC3-Family Coder-v1","gb":0.124,"note":"v1 工程：验收报告 / 版本说明 / 部署脚本 / Phase3 存档"},{"g":"max","p":"/Volumes/Max/models/YYC3-Qwen3-14B-训练","gb":32,"note":"Qwen3-14B 训练 pipeline 与权重"},{"g":"max","p":"/Volumes/Max/models/N2-训练产物","gb":2.8,"note":"DPO outputs / logs / jsonl / scripts"},{"g":"max","p":"/Volumes/Max/models/YYC3-DPO-训练数据","gb":0.453,"note":"DPO 偏好训练数据"},{"g":"max","p":"/Volumes/Max/models/YYC3-UI-Dataset","gb":0.202,"note":"UI 转代码数据集（高速盘副本）"},{"g":"local","p":"/Users/yanyu/models/YYC3-UI-Dataset","gb":null,"note":"UI 转代码数据集（本地副本，容量待实测）"}]},{"id":"ym-6","cats":["assets"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"💻 本地盘","cls":"pill-loc pill-local"},{"t":"15.2 GB +1 处待实测","cls":"pill-size"}],"warn":false,"stars":0,"cat":"assets","title":"机器学习数据资源与微调资料库","mono":"ml-resources","vendor":"YYC³ 整理","tags":["数据资源","URL 索引","DiffSynth","学习资料"],"desc":"机器学习通用数据资源、模型数据与微调学习资料库（GitHub / NLP / NVIDIA URL 索引、Agent 发展学习指导）；本地 DiffSynth-Studio 为视频模型推理 / 训练框架。","locs":[{"g":"max","p":"/Volumes/Max/models/机器学习-数据资源","gb":14,"note":"通用机器学习数据"},{"g":"max","p":"/Volumes/Max/models/Model-data","gb":1,"note":"模型数据"},{"g":"max","p":"/Volumes/Max/models/YYC3-机器学习-模型微调","gb":0.213,"note":"微调资料库与 URL 索引"},{"g":"local","p":"/Users/yanyu/models/DiffSynth-Studio","gb":null,"note":"DiffSynth 视频模型框架（容量待实测）"}]},{"id":"ym-7","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"2.9 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3-0.6B","mono":"Qwen3-0.6B","vendor":"Alibaba Qwen","tags":["0.6B","端侧","高并发"],"desc":"超轻量通用模型，端侧 / 嵌入式对话与简单任务，极低资源占用，可大规模多实例并发。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3-0.6B","gb":1.4,"note":"BF16 1.4GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3-0.6B","gb":1.5,"note":"NAS 冷备 · du 实测 1.5G"}]},{"id":"ym-8","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"31 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3-8B","mono":"Qwen3-8B","vendor":"Alibaba Qwen","tags":["8B","通用对话","均衡"],"desc":"8B 通用对话 / 推理模型，性能与资源均衡的轻量业务底座。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3-8B","gb":15,"note":"15GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3-8B","gb":16,"note":"NAS 冷备 · du 实测 16G"}]},{"id":"ym-9","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"56 GB","cls":"pill-size"},{"t":"🔥 生产主力","cls":"pill-hot"}],"warn":false,"stars":0,"cat":"llm","hot":true,"title":"Qwen3-14B","mono":"Qwen3-14B","vendor":"Alibaba Qwen","tags":["14B","Family 基座","通用旗舰"],"desc":"14B 通用旗舰，YYC³ Family Coder 的统一微调基座，自研模型生态核心。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3-14B","gb":28,"note":"28GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3-14B","gb":28,"note":"NAS 冷备 · du 实测 28G（与 Max 一致）"}]},{"id":"ym-10","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"0.15 TB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3-Coder-30B-A3B（Q4 量化）","mono":"Qwen3-Coder-30B-A3B-Q4","vendor":"Alibaba Qwen","tags":["MoE 30B/A3B","Q4","代码专精","17GB"],"desc":"MoE 代码专精模型的 Q4 量化版，30B 总参 / 3B 激活，本地高速盘 17GB 可跑；NAS 另存全量与 Q4 两份。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3-Coder-30B-A3B-Q4","gb":17,"note":"Q4 量化 17GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3-Coder-30B-A3B","gb":114,"note":"全量权重（NAS · du 实测 114G）"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3-Coder-30B-A3B-Q4","gb":18,"note":"Q4 量化（NAS · du 实测 18G）"}]},{"id":"ym-11","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"3.3 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3.5-0.8B","mono":"Qwen3.5-0.8B","vendor":"Alibaba Qwen","tags":["0.8B","端侧"],"desc":"3.5 代 0.8B 超轻量模型，端侧与高并发轻任务。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3.5-0.8B","gb":1.6,"note":"1.6GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.5-0.8B","gb":1.7,"note":"NAS 冷备 · du 实测 1.7G"}]},{"id":"ym-12","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"17.5 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3.5-4B","mono":"Qwen3.5-4B","vendor":"Alibaba Qwen","tags":["4B","轻量"],"desc":"3.5 代 4B 轻量通用模型，部门级业务与边缘部署。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3.5-4B","gb":8.7,"note":"8.7GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.5-4B","gb":8.8,"note":"NAS 冷备 · du 实测 8.8G"}]},{"id":"ym-13","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"37 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3.5-9B","mono":"Qwen3.5-9B","vendor":"Alibaba Qwen","tags":["9B","通用"],"desc":"3.5 代 9B 通用模型，单机全精度推理的甜点规格。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3.5-9B","gb":18,"note":"18GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.5-9B","gb":19,"note":"NAS 冷备 · du 实测 19G"}]},{"id":"ym-14","cats":["llm"],"pills":[{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"0.22 TB +2 处待实测","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3.5-122B-A10B","mono":"Qwen3.5-122B-A10B","vendor":"Alibaba Qwen","tags":["MoE 122B/A10B","NAS 冷备","选型笔记"],"desc":"Qwen3.5 122B MoE 旗舰（10B 激活），长上下文与复杂推理；当前 NAS 冷存储，Max 高速盘留有选型笔记 Qwen3.5-122B-A10B.md。","locs":[{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.5-122B-A10B","gb":229,"note":"NAS 冷备权重 · du 实测 229G"},{"g":"nas","p":"/Volume1/yyc3_hd/data/NVIDIA-Qwen3.5-122B-A10B.md","gb":null,"note":"NVIDIA NIM 选型笔记（3.7KB，Markdown）"},{"g":"max","p":"/Volumes/Max/models/Qwen3.5-122B-A10B.md","gb":null,"note":"选型笔记（Markdown，非权重）"}]},{"id":"ym-15","cats":["llm"],"pills":[{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"0.73 TB +2 处待实测","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3.5-397B-A17B","mono":"Qwen3.5-397B-A17B","vendor":"Alibaba Qwen","tags":["MoE 397B/A17B","多模态基座","201 语言","NAS 冷备"],"desc":"397B MoE（17B 激活）多模态基础模型，早期融合视觉、支持 201 种语言与思考模式（依据本地选型笔记 QWEN3.5-397B-A17B.md）；当前 NAS 冷存储。","locs":[{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.5-397B-A17B","gb":752,"note":"NAS 冷备权重 · du 实测 752G"},{"g":"nas","p":"/Volume1/yyc3_hd/data/NVIDIA-Qwen3.5-397B-A17B.md","gb":null,"note":"NVIDIA NIM 选型笔记（14.2KB，Markdown）"},{"g":"max","p":"/Volumes/Max/models/QWEN3.5-397B-A17B.md","gb":null,"note":"选型笔记（Markdown，非权重）"}]},{"id":"ym-16","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"0.10 TB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3.6-27B","mono":"Qwen3.6-27B","vendor":"Alibaba Qwen","tags":["27B","稠密"],"desc":"Qwen3.6 27B 稠密权重全精度版，高质量通用推理。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3.6-27B","gb":52,"note":"52GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.6-27B","gb":52,"note":"NAS 冷备 · du 实测 52G（与 Max 一致）"}]},{"id":"ym-17","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"58 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3.6-27B-FP8","mono":"Qwen3.6-27B-FP8","vendor":"Alibaba Qwen","tags":["27B","FP8","29GB"],"desc":"Qwen3.6 27B 的 FP8 量化版，显存减半、精度损失小，本地高性价比部署。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3.6-27B-FP8","gb":29,"note":"FP8 29GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.6-27B-FP8","gb":29,"note":"NAS 冷备 · du 实测 29G（与 Max 一致）"}]},{"id":"ym-18","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"0.13 TB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3.6-35B-A3B","mono":"Qwen3.6-35B-A3B","vendor":"Alibaba Qwen","tags":["MoE 35B/A3B","67GB"],"desc":"Qwen3.6 35B MoE（3B 激活）全精度版，高质量 + 低激活算力。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3.6-35B-A3B","gb":67,"note":"67GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.6-35B-A3B","gb":67,"note":"NAS 冷备 · du 实测 67G（与 Max 一致）"}]},{"id":"ym-19","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"70 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3.6-35B-A3B-FP8","mono":"Qwen3.6-35B-A3B-FP8","vendor":"Alibaba Qwen","tags":["MoE 35B/A3B","FP8","35GB"],"desc":"Qwen3.6 35B-A3B 的 FP8 量化版，35GB 本地可承载的旗舰 MoE。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3.6-35B-A3B-FP8","gb":35,"note":"FP8 35GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.6-35B-A3B-FP8","gb":35,"note":"NAS 冷备 · du 实测 35G（与 Max 一致）"}]},{"id":"ym-20","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"0.10 TB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Qwen3.8-27B","mono":"Qwen3.8-27B","vendor":"Alibaba Qwen","tags":["27B","新一代"],"desc":"Qwen3.8 代 27B 通用模型全精度权重。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3.8-27B","gb":52,"note":"52GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.8-27B","gb":52,"note":"NAS 冷备 · du 实测 52G（与 Max 一致）"}]},{"id":"ym-21","cats":["vlm"],"pills":[{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"0.33 TB +1 处待实测","cls":"pill-size"}],"warn":false,"stars":0,"cat":"vlm","title":"Qwen3.8-Flash-Next","mono":"Qwen3.8-Flash-Next","vendor":"Alibaba Qwen","tags":["多模态旗舰","131 分片 BF16","图像+视频","HF cache","336G 实测","NAS 冷备"],"desc":"Qwen3.8 代 Flash-Next 多模态旗舰：2026-09-27 SSH tree 实测为 HuggingFace cache 结构（snapshots/master），144 个文件含 131 个 safetensors 分片的 BF16 全量权重，配置含 preprocessor_config 与 video_preprocessor_config，支持图像 + 视频输入；同日 du 补测整目录 336G（cache 根与 snapshots/master 同值，无冗余 blobs），NAS 实测容量全部销项。","locs":[{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.8-Flash-Next","gb":336,"note":"HF cache 整目录 · du 实测 336G（snapshots/master 同值）"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3.8-Flash-Next/snapshots/master","gb":null,"note":"权重目录：131 分片 BF16 全量（du 同为 336G）"}],"sections":[{"h":"实测文件结构（2026-09-27 SSH tree）","color":"#22c55e","rows":[{"k":"权重分片","v":"model-00001 ~ model-00131-of-00131.safetensors（131 片，BF16 全量）"},{"k":"模型配置","v":"config.json · generation_config.json · model.safetensors.index.json · configuration.json"},{"k":"多模态组件","v":"preprocessor_config.json（图像）· video_preprocessor_config.json（视频）"},{"k":"分词器","v":"tokenizer.json · tokenizer_config.json · vocab.json · merges.txt · chat_template.jinja"},{"k":"其他","v":"LICENSE · README.md；共 2 directories, 144 files"}]}]},{"id":"ym-22","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"4.7 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"MiniCPM5-2B","mono":"MiniCPM5-2B","vendor":"OpenBMB","tags":["2B","端侧","Apache-2.0","工具调用"],"desc":"OpenBMB MiniCPM 第五代 2B 端侧 text-generation 模型，长上下文与工具调用，端云协同友好，Apache-2.0 可商用。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/MiniCPM5-2B","gb":4.7,"note":"4.7GB"}]},{"id":"ym-23","cats":["llm"],"pills":[{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"0.15 TB +2 处待实测","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"DeepSeek-V4-Flash","mono":"DeepSeek-V4-Flash","vendor":"DeepSeek","tags":["284B MoE","1M 上下文","编码标杆","NAS 冷备"],"desc":"DeepSeek V4 Flash：284B MoE、1M 上下文，高速编码与智能体场景标杆。NAS 冷备权重，Max 盘留有选型笔记；本地服务另有 API 接入配置（密钥不入库、不展示）。","locs":[{"g":"nas","p":"/Volume1/yyc3_hd/data/DeepSeek/DeepSeek-V4-Flash","gb":149,"note":"NAS 冷备权重 · du 实测 149G"},{"g":"nas","p":"/Volume1/yyc3_hd/data/NVIDIA-DeepSeek-V4-Flash.md","gb":null,"note":"NVIDIA NIM 选型笔记（4.6KB，Markdown）"},{"g":"max","p":"/Volumes/Max/models/DeepSeek-V4-Flash.md","gb":null,"note":"选型笔记（Markdown）"}]},{"id":"ym-24","cats":["llm"],"pills":[{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"0.79 TB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"DeepSeek-V4-Pro","mono":"DeepSeek-V4-Pro","vendor":"DeepSeek","tags":["284B MoE","高阶推理"],"desc":"DeepSeek V4 Pro：284B MoE，高阶推理精度，面向复杂算法与系统级编程。","locs":[{"g":"nas","p":"/Volume1/yyc3_hd/data/DeepSeek/DeepSeek-V4-Pro","gb":806,"note":"NAS 冷备 · du 实测 806G"}]},{"id":"ym-25","cats":["llm"],"pills":[{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"1.77 TB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"DeepSeek-V4 Base 基座双版本","mono":"DeepSeek-Base","vendor":"DeepSeek","tags":["基座","46 分片 275G","64 分片 1.5T","实测核验"],"desc":"DeepSeek-Base 目录 2026-09-27 SSH du + ls 实测：内含 V4-Flash-Base（46 个 safetensors 分片，275G）与 V4-Pro-Base（64 个 safetensors 分片，1.5T）两套完整基座权重，均含 config.json / configuration.json / LICENSE，为 DeepSeek-V4-Flash / V4-Pro 对应的 Base 基座版本；原「版本待核验」标记已销项。","locs":[{"g":"nas","p":"/Volume1/yyc3_hd/data/DeepSeek/DeepSeek-Base/DeepSeek-V4-Flash-Base","gb":275,"note":"46 分片基座权重 · du 实测 275G"},{"g":"nas","p":"/Volume1/yyc3_hd/data/DeepSeek/DeepSeek-Base/DeepSeek-V4-Pro-Base","gb":1536,"note":"64 分片基座权重 · du 实测 1.5T"}],"sections":[{"h":"实测结构（2026-09-27 SSH du + ls）","color":"#22c55e","rows":[{"k":"V4-Flash-Base","v":"model-00001 ~ 00046-of-00046.safetensors（46 分片）· 275G"},{"k":"V4-Pro-Base","v":"model-00001 ~ 00064-of-00064.safetensors（64 分片）· 1.5T"},{"k":"配置","v":"config.json · configuration.json · LICENSE（两目录同构）"}]}]},{"id":"ym-26","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"64 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Ternary-Bonsai-2-27B（GGUF）","mono":"Ternary-Bonsai-2-27B-gguf","vendor":"发布方未识别（含 NOTICE / KNOWN_ISSUES）","tags":["27B","GGUF","三值 Ternary","mmproj 视觉","3 种精度","64GB 实测","实验发布"],"desc":"Max 高速盘新落盘 GGUF 发布包（2026-09-27 10:40，tree + du 实测 64GB）：Ternary-Bonsai-2-27B-F16 三值权重主文件 + PQ2_0 / PTQ1_0 两种低比特量化变体 + mmproj BF16 / Q8_0 视觉投影器（可接视觉输入做多模态推理）；含 KNOWN_ISSUES.md 与 NOTICE.txt，属实验性预览发布，未收录于 NIM-138 清单，部署前务必先读 KNOWN_ISSUES.md。","locs":[{"g":"max","p":"/Volumes/Max/models/Ternary-Bonsai-2-27B-gguf","gb":64,"note":"GGUF 发布包 · du 实测 64GB（2026-09-27 落盘）"}],"sections":[{"h":"实测文件结构（2026-09-27 tree，2 directories, 11 files）","color":"#22c55e","rows":[{"k":"主权重","v":"Ternary-Bonsai-2-27B-F16.gguf（F16 全值）"},{"k":"量化变体","v":"Ternary-Bonsai-2-27B-PQ2_0.gguf · Ternary-Bonsai-2-27B-PTQ1_0.gguf"},{"k":"视觉投影","v":"Ternary-Bonsai-2-27B-mmproj-BF16.gguf · Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf"},{"k":"元数据","v":"configuration.json · README.md · KNOWN_ISSUES.md · LICENSE · NOTICE.txt"},{"k":"资源","v":"assets/bonsai-logo.svg"}]}]},{"id":"ym-27","cats":["llm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"0.60 TB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"GLM-5.3-Flash","mono":"GLM-5.3-Flash","vendor":"Z.ai 智谱","tags":["306GB","旗舰","BF16 全量"],"desc":"智谱 GLM-5.3-Flash 旗舰权重，本机高速盘 BF16 全量 306GB；NAS 另存一份副本。","locs":[{"g":"max","p":"/Volumes/Max/models/GLM/GLM-5.3-Flash","gb":306,"note":"BF16 全量 306GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/GLM/GLM-5.3-Flash","gb":306,"note":"NAS 副本 · du 实测 306G（与 Max 一致）"}]},{"id":"ym-28","cats":["llm"],"pills":[{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"2.06 TB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"GLM-5.1 / GLM-5.1-FP8","mono":"GLM-5.1","vendor":"Z.ai 智谱","tags":["GLM-5.1","FP8","NAS 冷备"],"desc":"智谱 GLM-5.1 全量与 FP8 两个版本目录，NAS 冷备。","locs":[{"g":"nas","p":"/Volume1/yyc3_hd/data/GLM/GLM-5.1","gb":1400,"note":"全量 · du 实测 1.4T（条目数 18406）"},{"g":"nas","p":"/Volume1/yyc3_hd/data/GLM/GLM-5.1-FP8","gb":705,"note":"FP8 · du 实测 705G（条目数 9408）"}]},{"id":"ym-29","cats":["llm"],"pills":[{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"47 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"GLM 历史模型合集","mono":"GLM-legacy-bundle","vendor":"Z.ai 智谱 / 智谱清华","tags":["ChatGLM3","CodeGeeX4","CogAgent","CogVideoX","空占位×3","47G 实测"],"desc":"NAS 上五个 GLM 系历史模型目录（2026-09-27 SSH du 全量实测，合计 47G）：ChatGLM3-6B、CodeGeeX4-9B、CodeGeex4-9B_Q8 三个均为 0 字节空壳占位（du 实测 0，启用需重新下载）；仅 Cogagent-9B（26G）与 Cogvideox-5B（21G）存有实际权重。","locs":[{"g":"nas","p":"/Volume1/yyc3_hd/data/GLM/ChatGLM3-6B","gb":0,"note":"⚠ 空壳占位（2026-09-27 实测 total 0 / du 0）"},{"g":"nas","p":"/Volume1/yyc3_hd/data/GLM/CodeGeeX4-9B","gb":0,"note":"⚠ 空壳占位（2026-09-27 实测 total 0 / du 0）"},{"g":"nas","p":"/Volume1/yyc3_hd/data/GLM/CodeGeex4-9B_Q8","gb":0,"note":"⚠ 空壳占位（du 实测 0，新发现）"},{"g":"nas","p":"/Volume1/yyc3_hd/data/GLM/Cogagent-9B","gb":26,"note":"智能体 VLM · du 实测 26G"},{"g":"nas","p":"/Volume1/yyc3_hd/data/GLM/Cogvideox-5B","gb":21,"note":"视频生成 · du 实测 21G"}]},{"id":"ym-30","cats":["llm"],"pills":[{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"0.54 TB +2 处待实测","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Kimi-K2.6","mono":"Kimi-K2.6","vendor":"Moonshot","tags":["1T MoE / 32B 激活","多模态","MoonViT","NAS 冷备"],"desc":"Moonshot Kimi K2.6：1T MoE（32B 激活）多模态旗舰，支持 300 子智能体 / 4000 步长程任务，集成 400M MoonViT 视觉编码器；NAS 冷备，Max 盘留选型笔记。","locs":[{"g":"nas","p":"/Volume1/yyc3_hd/data/Kimi-K2.6","gb":555,"note":"NAS 冷备权重 · du 实测 555G"},{"g":"nas","p":"/Volume1/yyc3_hd/data/NVIDIA-Kimi-K2.6.md","gb":null,"note":"NVIDIA NIM 选型笔记（6.1KB，Markdown）"},{"g":"max","p":"/Volumes/Max/models/Kimi-K2.6.md","gb":null,"note":"选型笔记（Markdown）"}]},{"id":"ym-31","cats":["llm"],"pills":[{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"0.95 TB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"llm","title":"Ring-2.6-1T","mono":"Ring-2.6-1T","vendor":"Ant Ling 系列（Bailing 架构）","tags":["1T MoE","256 experts/top-8","FP8 量化","175 分片","131K 上下文","970GiB 实测"],"desc":"蚂蚁 Ling 系列 Ring-2.6 1T 旗舰（2026-09-27 SSH config 实测核验）：BailingMoeV2_5ForCausalLM（bailing_hybrid 混合注意力），80 层 · hidden 8192 · 256 experts 取 8 + 1 共享专家 · MTP 1 层 · max_position 131072；权重为 FP8_DYNAMIC 量化，175 个 safetensors 分片平铺目录（非 HF cache），du 约合 970GiB。原「架构待核验」标记已销项。","locs":[{"g":"nas","p":"/Volume1/yyc3_hd/data/Ring-2.6-1T","gb":970,"note":"175 分片 FP8 平铺目录 · 实测约 970GiB"}],"sections":[{"h":"config.json 关键参数（2026-09-27 SSH 实测）","color":"#22c55e","rows":[{"k":"架构","v":"BailingMoeV2_5ForCausalLM · model_type bailing_hybrid · auto_map 自定义 modeling"},{"k":"规模","v":"80 层 · hidden 8192 · 64 注意力头 · head_dim 128 · moe_intermediate 2048"},{"k":"MoE","v":"256 experts / top-8 + 1 shared · expert-bias 路由 · first_k_dense_replace 4"},{"k":"注意力","v":"MLA 风格 kv_lora_rank 512 · qk_nope 128 + rope 64 · partial_rotary 0.5 · 混合线性注意力"},{"k":"量化与长度","v":"FP8_DYNAMIC 动态量化 · max_position 131072 · MTP nextn 1 层"},{"k":"目录","v":"185 个条目：175 safetensors 分片 + config / generation_config / chat_template.jinja / configuration_bailing_moe_v2_5.py 等"}]}]},{"id":"ym-32","cats":["vlm"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"4.9 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"vlm","title":"MiniCPM-V 4.6","mono":"MiniCPM-V-4.6","vendor":"OpenBMB","tags":["端侧 VLM","SigLIP2-400M","Qwen3.5-0.8B","2.4GB"],"desc":"端侧多模态模型：SigLIP2-400M 视觉编码器 + Qwen3.5-0.8B 语言模型，支持图像 / 视频理解，混合 4x/16x 视觉 token 压缩，手机端可运行。","locs":[{"g":"max","p":"/Volumes/Max/models/MiniCPM-V-4.6","gb":2.4,"note":"2.4GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/MiniCPM-V-4.6","gb":2.5,"note":"NAS 冷备 · du 实测 2.5G"}]},{"id":"ym-33","cats":["image"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"31 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"image","title":"Qwen-Image-2.1","mono":"Qwen-Image-2.1","vendor":"Alibaba Qwen","tags":["文生图","图像编辑","RGBA","diffusers","31GB"],"desc":"阿里 Qwen-Image 2.1 扩散模型，支持文生图、图像编辑与 RGBA 输出，多语言文字渲染能力强，diffusers 生态直接加载。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen-Image-2.1","gb":31,"note":"31GB"}]},{"id":"ym-34","cats":["image"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"33 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"image","title":"HiDream-O1-Image","mono":"HiDream-O1-Image","vendor":"HiDream AI","tags":["图像生成","BF16 全量","8 分片","33GB"],"desc":"HiDream-O1 开源图像生成模型全量权重（BF16，8 个 safetensors 分片），本地 diffusers 加载。","locs":[{"g":"max","p":"/Volumes/Max/models/HiDream-O1-Image","gb":33,"note":"33GB"}]},{"id":"ym-35","cats":["image"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"31 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"image","title":"Z-Image-Turbo","mono":"Z-Image-Turbo","vendor":"Alibaba 通义万相","tags":["单流扩散 Transformer","Turbo 少步","31GB"],"desc":"通义 Z-Image-Turbo：单流扩散 Transformer 高效文生图模型，Turbo 少步快速生成，适合批量内容生产。","locs":[{"g":"max","p":"/Volumes/Max/models/Z-Image-Turbo","gb":31,"note":"31GB"}]},{"id":"ym-36","cats":["video"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"💻 本地盘","cls":"pill-loc pill-local"},{"t":"0.13 TB +1 处待实测","cls":"pill-size"}],"warn":false,"stars":0,"cat":"video","title":"MiniMax-H3-NF4","mono":"MiniMax-H3-NF4","vendor":"MiniMax","tags":["视频生成","NF4 4bit","DiffSynth-Studio","最低 8GB 显存"],"desc":"MiniMax-H3 视频生成模型 NF4 4bit 量化版，DiffSynth-Studio 推理栈，最低 8GB 显存即可运行；本地盘另保留全量工程目录 MiniMax-H3。","locs":[{"g":"max","p":"/Volumes/Max/models/MiniMax-H3-NF4","gb":68,"note":"NF4 量化 68GB（高速盘）"},{"g":"local","p":"/Users/yanyu/models/MiniMax-H3-NF4","gb":68,"note":"NF4 量化 68GB（本地盘副本）"},{"g":"local","p":"/Users/yanyu/models/MiniMax-H3","gb":null,"note":"全量工程目录（容量待实测）"}]},{"id":"ym-37","cats":["voice"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"5.1 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"voice","title":"IndexTTS-2.5","mono":"IndexTTS-2.5","vendor":"Bilibili IndexTeam","tags":["零样本 TTS","GPT + flow-match","中英日西阿","情感控制"],"desc":"B 站 IndexTTS-2.5 自回归零样本语音合成：GPT 主干 + flow-match，支持中 / 英 / 日 / 西 / 阿五语，语速与拼音音素可控，跨语种音色克隆与情感表现。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/IndexTTS-2.5","gb":5.1,"note":"5.1GB"}]},{"id":"ym-38","cats":["voice"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"4.6 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"voice","title":"VoxCPM2","mono":"VoxCPM2","vendor":"OpenBMB","tags":["无 tokenizer","扩散自回归 TTS","2B","30 语言 48kHz"],"desc":"OpenBMB VoxCPM2：tokenizer-free 扩散自回归 TTS，2B 参数、30 种语言、48kHz 输出，基于 200 万小时多语语音数据训练。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/VoxCPM2","gb":4.6,"note":"4.6GB"}]},{"id":"ym-39","cats":["voice"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"3.6 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"voice","title":"Qwen3-ASR-0.6B","mono":"Qwen3-ASR-0.6B","vendor":"Alibaba Qwen","tags":["ASR","0.6B","语音识别"],"desc":"Qwen3 语音识别 0.6B 轻量模型，实时转写与语音知识库前置。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3-ASR-0.6B","gb":1.8,"note":"1.8GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3-ASR-0.6B","gb":1.8,"note":"NAS 冷备 · du 实测 1.8G（与 Max 一致）"}]},{"id":"ym-40","cats":["voice"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"8.8 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"voice","title":"Qwen3-ASR-1.7B","mono":"Qwen3-ASR-1.7B","vendor":"Alibaba Qwen","tags":["ASR","1.7B","高精度"],"desc":"Qwen3 语音识别 1.7B 模型，更高转写精度。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3-ASR-1.7B","gb":4.4,"note":"4.4GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3-ASR-1.7B","gb":4.4,"note":"NAS 冷备 · du 实测 4.4G（与 Max 一致）"}]},{"id":"ym-41","cats":["embed"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"29 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"embed","title":"Qwen3-Embedding-8B","mono":"Qwen3-Embedding-8B","vendor":"Alibaba Qwen","tags":["Embedding","8B","RAG"],"desc":"Qwen3 8B 文本嵌入模型，RAG 向量化与语义检索核心组件。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3-Embedding-8B","gb":14,"note":"14GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3-Embedding-8B","gb":15,"note":"NAS 冷备 · du 实测 15G"}]},{"id":"ym-42","cats":["embed"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"31 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"embed","title":"Qwen3-Reranker-8B","mono":"Qwen3-Reranker-8B","vendor":"Alibaba Qwen","tags":["Reranker","8B","检索精排"],"desc":"Qwen3 8B 重排模型，检索结果相关性精排，RAG 精度放大器。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/Qwen3-Reranker-8B","gb":15,"note":"15GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/Qwen/Qwen3-Reranker-8B","gb":16,"note":"NAS 冷备 · du 实测 16G"}]},{"id":"ym-43","cats":["nlp"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"0.4 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"nlp","title":"structbert 中文分词（通用）","mono":"nlp_structbert_word-segmentation_chinese-base","vendor":"Alibaba 通义实验室","tags":["中文分词","structbert","388MB"],"desc":"structbert 中文词级别分词 base 通用版，文本预处理与检索分词基础组件。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/nlp_structbert_word-segmentation_chinese-base","gb":0.388,"note":"388MB"}]},{"id":"ym-44","cats":["nlp"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"0.4 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"nlp","title":"structbert 中文分词（电商域）","mono":"nlp_structbert_word-segmentation_chinese-base-ecommerce","vendor":"Alibaba 通义实验室","tags":["中文分词","电商域","388MB"],"desc":"structbert 中文分词电商域版本，面向商品标题 / 评论文本的词级分割优化。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/nlp_structbert_word-segmentation_chinese-base-ecommerce","gb":0.388,"note":"388MB"}]},{"id":"ym-45","cats":["nlp"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"2.2 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"nlp","title":"Laya（System-1 决策模型）","mono":"laya","vendor":"Laya / Apache-2.0","tags":["非自回归","System-1","100+ 语言","~33ms","RLCD"],"desc":"非自回归 System-1 校准决策模型：单次前向约 33ms、支持 100+ 语言、RLCD 对齐；只输出概率不生成文本，适用于路由 / 评分 / 护栏 / 审核，pipeline: text-classification，pip install laya 即可部署。","locs":[{"g":"max","p":"/Volumes/Max/models/Qwen/laya","gb":2.2,"note":"2.2GB"}]},{"id":"ym-46","cats":["spatial"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"13 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"spatial","title":"lingbot-map（流式 3D 重建）","mono":"lingbot-map","vendor":"Robbyant","tags":["几何上下文 Transformer","流式重建","~20FPS","超 1 万帧"],"desc":"流式 3D 重建几何上下文 Transformer，518×378 分辨率约 20FPS，支持超 1 万帧长序列流式场景建模，面向机器人 / 空间智能。","locs":[{"g":"max","p":"/Volumes/Max/models/lingbot-map","gb":13,"note":"13GB"}]},{"id":"ym-47","cats":["safety"],"pills":[{"t":"⚡ Max","cls":"pill-loc pill-max"},{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"16.1 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"safety","title":"Nemotron-3.5-Content-Safety","mono":"Nemotron-3.5-Content-Safety","vendor":"NVIDIA","tags":["内容安全","多语言多模态","护栏"],"desc":"NVIDIA 多语言多模态内容安全模型，检测不安全 / 有害内容，企业 AI 安全护栏；Max 盘同目录另含 NVIDIA-Skills 技能库。","locs":[{"g":"max","p":"/Volumes/Max/models/NVIDIA/Nemotron-3.5-Content-Safety","gb":8,"note":"8GB"},{"g":"nas","p":"/Volume1/yyc3_hd/data/NVIDIA/Nemotron-3.5-Content-Safety","gb":8.1,"note":"NAS 冷备 · du 实测 8.1G"}]},{"id":"ym-48","cats":["assets"],"pills":[{"t":"🛰️ NAS","cls":"pill-loc pill-nas"},{"t":"41.9 GB","cls":"pill-size"}],"warn":false,"stars":0,"cat":"assets","title":"MegaStyle-1.4M 风格数据集","mono":"MegaStyle-1.4M","vendor":"MegaStyle（学术开源 · arXiv 2604.08364）","tags":["风格数据集","1.4M 图像","170K 风格 prompt","400K 内容 prompt","Qwen-Image 构建","41.9GiB 实测"],"desc":"大规模风格迁移数据集（2026-09-27 SSH README 实测，非模型权重，由模型类重新归类）：基于 Qwen-Image 一致性文生图风格映射管线，170K 精选风格 prompt × 400K 内容 prompt 生成 1.4M 高风格一致性图像；5 个 train-*.parquet 分片（每片约 2.58GB）+ style_indices.pkl 风格索引，实测约 41.9GiB；task text-to-image · license other · 1M<n<10M，可支撑图像风格微调与数据生产。","locs":[{"g":"nas","p":"/Volume1/yyc3_hd/data/MegaStyle-1.4M","gb":41.9,"note":"5×parquet + style_indices.pkl · 实测约 41.9GiB"}],"sections":[{"h":"实测结构（2026-09-27 SSH ls + README）","color":"#22c55e","rows":[{"k":"数据分片","v":"train-00000 ~ train-00004.parquet（5 片，每片约 2.58GB）"},{"k":"风格索引","v":"style_indices.pkl（49MB）"},{"k":"元数据","v":"README.md · LICENSE.txt · .gitattributes · .mdl / .msc / .mv"},{"k":"口径","v":"170K 风格 prompt + 400K 内容 prompt → 1.4M 图像 · Qwen-Image 文生图风格映射"}]}]}];</script>
+<script>
+
+var CPY_SVG='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+var state={cat:'all',g2:'all',q:''};
+function lsGet(k){try{return localStorage.getItem(CONFIG.lsPrefix+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(CONFIG.lsPrefix+k,v)}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(CONFIG.lsPrefix+k)}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function isDone(id){return lsGet('mark-'+id)==='1'}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},1900)}
+function toggleTheme(){var l=document.documentElement.classList.toggle('light');try{localStorage.setItem(CONFIG.themeKey,l?'light':'dark')}catch(e){}}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('show');document.getElementById('sbOverlay').classList.toggle('show')}
+function updateClock(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};document.getElementById('clockDisplay').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+setInterval(updateClock,1000);
+function smartMatch(text,q){
+  if(!q)return true;
+  var norm=function(s){return String(s).toLowerCase().replace(/[\u3000]/g,' ').replace(/[\uff01-\uff5e]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xfee0)}).replace(/\s+/g,'')};
+  var t=norm(text),qs=norm(q);
+  if(t.indexOf(qs)>=0)return true;
+  return qs.split(/\s+/).filter(Boolean).every(function(w){return t.indexOf(w)>=0});
+}
+function modelHay(m){
+  var parts=[m.title,m.mono,m.vendor,m.desc,(m.tags||[]).join(' ')];
+  (m.cats||[]).forEach(function(c){if(CAT_META[c])parts.push(CAT_META[c].label)});
+  if(GROUP2&&m.locs)m.locs.forEach(function(l){if(GROUP2[l.g])parts.push(GROUP2[l.g].label,l.p);(m.sections||[]).forEach(function(s){(s.rows||[]).forEach(function(r){parts.push(r.k,r.v)})})});
+  if(m.sections&&!m.locs)m.sections.forEach(function(s){(s.rows||[]).forEach(function(r){parts.push(r.k,r.v)})});
+  return parts.join(' ');
+}
+function catModels(c){return MODEL_DB.filter(function(m){return (m.cats||[]).indexOf(c)>=0})}
+function visible(m){
+  if(state.cat!=='all'&&(m.cats||[]).indexOf(state.cat)<0)return false;
+  if(GROUP2&&state.g2!=='all'&&(!m.locs||!m.locs.some(function(l){return l.g===state.g2})))return false;
+  if(state.q&&!smartMatch(modelHay(m),state.q))return false;
+  return true;
+}
+function buildSidebar(){
+  var html='';
+  Object.keys(CAT_META).forEach(function(c){
+    var meta=CAT_META[c],list=catModels(c);
+    html+='<div class="sb-group'+(state.cat===c?' open':'')+'" data-catg="'+c+'">'+
+      '<div class="sb-group-title" onclick="toggleGroup(this)"><span class="sgi">'+meta.icon+'</span><span>'+esc(meta.label)+'</span><span class="sgc">'+list.length+'</span></div><div class="sb-items">';
+    list.forEach(function(m){
+      html+='<div class="sb-item'+(isDone(m.id)?' done':'')+'" data-id="'+m.id+'" onclick="showModel(\''+m.id+'\')"><span class="dot"></span><span class="snm">'+esc(m.mono||m.title)+'</span></div>';
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('sbNav').innerHTML=html;
+  document.querySelectorAll('.sb-item').forEach(function(el){el.addEventListener('click',function(){if(window.innerWidth<=768)document.getElementById('sidebar').classList.remove('show')})});
+}
+function toggleGroup(el){el.parentElement.classList.toggle('open')}
+function updateProgress(){
+  var done=MODEL_DB.filter(function(m){return isDone(m.id)}).length,pct=Math.round(done/MODEL_DB.length*100);
+  document.getElementById('sbProgressPct').textContent=pct+'%';
+  document.getElementById('sbProgressFill').style.width=pct+'%';
+  document.getElementById('sbProgressCount').textContent=done+' / '+MODEL_DB.length+' '+CONFIG.markWord;
+}
+function renderStats(){document.getElementById('dashStats').innerHTML=CONFIG.stats.map(function(s){return '<div class="stat-card"><span class="stat-icon">'+s.icon+'</span><div><div class="stat-num">'+s.num+'</div><div class="stat-label">'+esc(s.label)+'</div></div></div>'}).join('')}
+function renderFilters(){
+  var counts={};MODEL_DB.forEach(function(m){(m.cats||[]).forEach(function(c){counts[c]=(counts[c]||0)+1})});
+  var h='<button class="filter-btn'+(state.cat==='all'?' active':'')+'" data-c="all" style="'+(state.cat==='all'?'background:var(--text);border-color:var(--text);color:var(--bg)':'')+'">全部 <span class="fcount">'+MODEL_DB.length+'</span></button>';
+  Object.keys(CAT_META).forEach(function(c){var m=CAT_META[c];h+='<button class="filter-btn'+(state.cat===c?' active':'')+'" data-c="'+c+'" style="'+(state.cat===c?'background:'+m.color+';border-color:'+m.color:'')+'">'+m.icon+' '+esc(m.label)+' <span class="fcount">'+(counts[c]||0)+'</span></button>'});
+  document.getElementById('filterBar').innerHTML=h;
+  document.querySelectorAll('#filterBar .filter-btn').forEach(function(b){b.onclick=function(){state.cat=b.getAttribute('data-c');renderAll(true)}});
+  var bar2=document.getElementById('filterBar2');
+  if(GROUP2){
+    var g2counts={};MODEL_DB.forEach(function(m){(m.locs||[]).forEach(function(l){g2counts[l.g]=(g2counts[l.g]||0)+1})});
+    var h2='<button class="filter-btn'+(state.g2==='all'?' active':'')+'" data-g="all" style="'+(state.g2==='all'?'background:var(--text);border-color:var(--text);color:var(--bg)':'')+'">全部位置</button>';
+    Object.keys(GROUP2).forEach(function(g){var m=GROUP2[g];h2+='<button class="filter-btn'+(state.g2===g?' active':'')+'" data-g="'+g+'" style="'+(state.g2===g?'background:var(--accent-c);border-color:var(--accent-c)':'')+'">'+m.icon+' '+esc(m.label)+' <span class="fcount">'+(g2counts[g]||0)+'</span></button>'});
+    bar2.innerHTML=h2;bar2.style.display='flex';
+    document.querySelectorAll('#filterBar2 .filter-btn').forEach(function(b){b.onclick=function(){state.g2=b.getAttribute('data-g');renderAll(true)}});
+  }else{bar2.style.display='none'}
+}
+function cardHtml(m,idx){
+  var c=CAT_META[m.cat];
+  var pills=(m.pills||[]).map(function(p){return '<span class="pill '+p.cls+'">'+esc(p.t)+'</span>'}).join('');
+  var tags=(m.tags||[]).slice(0,5).map(function(t){return '<span class="gc-tag">'+esc(t)+'</span>'}).join('');
+  return '<div class="m-card'+(isDone(m.id)?' done':'')+'" data-id="'+m.id+'" style="animation-delay:'+Math.min(idx*22,300)+'ms" onclick="showModel(\''+m.id+'\')">'+
+    '<div class="gc-bar" style="background:'+c.color+'"></div>'+
+    '<div class="gc-check">✓</div>'+
+    '<div class="gc-head"><div class="gc-icon" style="background:'+c.color+'22;color:'+c.color+'">'+c.icon+'</div>'+
+    '<div class="gc-info"><div class="gc-title">'+esc(m.title)+'</div><div class="gc-title-en">'+esc(m.mono)+'</div></div></div>'+
+    '<div class="gc-pills">'+pills+'</div>'+
+    '<div class="gc-desc">'+esc(m.desc)+'</div>'+
+    '<div class="gc-tags">'+tags+'</div></div>';
+}
+function renderDashboard(){
+  var cats=state.cat==='all'?Object.keys(CAT_META):[state.cat];
+  var html='',shown=0;
+  cats.forEach(function(c){
+    var list=MODEL_DB.filter(visible).filter(function(m){return (m.cats||[]).indexOf(c)>=0});
+    if(state.cat==='all'&&state.g2==='all'&&!state.q)list=catModels(c);
+    if(!list.length)return;
+    var meta=CAT_META[c];shown+=list.length;
+    html+='<section class="cat-section" id="sec-'+c+'"><div class="cat-header"><span class="cat-icon">'+meta.icon+'</span><span class="cat-name">'+esc(meta.label)+'</span><span class="cat-count">'+list.length+'</span><span class="cat-desc">'+esc(meta.desc||'')+'</span><span class="cat-line"></span></div><div class="card-grid">'+
+      list.map(cardHtml).join('')+'</div></section>';
+  });
+  if(!shown){
+    var active=[];
+    if(state.cat!=='all'&&CAT_META[state.cat])active.push('分类：'+CAT_META[state.cat].label);
+    if(GROUP2&&state.g2!=='all'&&GROUP2[state.g2])active.push('位置：'+GROUP2[state.g2].label);
+    if(state.q)active.push('关键词：'+state.q);
+    html='<div class="empty-state"><div class="es-icon">🔍</div><div class="es-text">没有匹配的模型'+(active.length?'（'+esc(active.join(' · '))+'）':'')+'</div>'+
+      (active.length?'<button class="filter-btn active" style="margin-top:16px" onclick="clearFilters()">清除全部筛选</button>':'')+'</div>';
+  }
+  document.getElementById('dashboardContent').innerHTML=html;
+  var uniq=MODEL_DB.filter(visible).length;
+  var bc=document.getElementById('dashCount');
+  if(shown===uniq)bc.textContent='当前显示 '+shown+' 张模型卡片 · 共 '+MODEL_DB.length+' 张';
+  else bc.textContent='当前显示 '+uniq+' 款模型（'+shown+' 张跨类归档卡片）· 共 '+MODEL_DB.length+' 款去重';
+}
+function locSection(m){
+  if(!m.locs)return '';
+  var rows=m.locs.map(function(l){var n=GROUP2[l.g];
+    return '<div class="row"><div class="row-k">'+n.icon+' '+esc(n.label)+'</div><div class="row-v"><div class="row-copy"><div style="flex:1"><span class="path-mono">'+esc(l.p)+'</span>'+
+      (l.note?'<span class="path-note">'+esc(l.note)+'</span>':'')+'</div><button class="copy-btn" title="复制路径" onclick="event.stopPropagation();copyText(\''+l.p.replace(/'/g,"\\'")+'\',this)">'+CPY_SVG+'</button></div></div></div>';
+  }).join('');
+  return '<div class="sec"><div class="sec-head"><span class="sec-dot" style="background:var(--accent-c)"></span>部署位置与路径（点击复制）</div><div class="sec-body">'+rows+'</div></div>';
+}
+function detailSections(m){
+  return (m.sections||[]).map(function(s){
+    var rows=s.rows.map(function(r){
+      var v=esc(r.v);
+      if(r.copy)v='<div class="row-copy"><div style="flex:1"><span class="path-mono">'+v+'</span></div><button class="copy-btn" title="复制路径" onclick="copyText(\''+String(r.v).replace(/'/g,"\\'")+'\',this)">'+CPY_SVG+'</button></div>';
+      return '<div class="row"><div class="row-k">'+esc(r.k)+'</div><div class="row-v">'+v+'</div></div>';
+    }).join('');
+    return '<div class="sec"><div class="sec-head"><span class="sec-dot" style="background:'+(s.color||'var(--accent-v)')+'"></span>'+esc(s.h)+'</div><div class="sec-body">'+rows+'</div></div>';
+  }).join('');
+}
+function showModel(id){
+  var m=MODEL_DB.find(function(x){return x.id===id});if(!m)return;
+  var c=CAT_META[m.cat];
+  document.getElementById('dashboardView').style.display='none';
+  var d=document.getElementById('guideDetail');d.classList.add('active');
+  var pills=(m.pills||[]).map(function(p){return '<span class="pill '+p.cls+'">'+esc(p.t)+'</span>'}).join('');
+  var catTags=(m.cats||[]).map(function(k){return '<span class="pill pill-vendor">'+CAT_META[k].icon+' '+esc(CAT_META[k].label)+'</span>'}).join('');
+  d.innerHTML='<button class="detail-back" onclick="showDashboard()">← 返回矩阵</button>'+
+    '<div class="detail-hero"><div class="dh-bar" style="background:'+c.color+'"></div><div class="dh-top">'+
+    '<div class="dh-icon" style="background:'+c.color+'22;color:'+c.color+'">'+c.icon+'</div>'+
+    '<div class="dh-main"><div class="dh-title">'+esc(m.title)+'</div><div class="dh-mono">'+esc(m.mono)+'</div>'+
+    '<div class="dh-pills">'+catTags+pills+'</div></div>'+
+    '<button class="dh-mark'+(isDone(m.id)?' done':'')+'" id="dhMark" onclick="toggleMark(\''+m.id+'\')">'+(isDone(m.id)?'✓ '+CONFIG.markWord:'标记「'+CONFIG.markWord+'」')+'</button></div>'+
+    '<div class="detail-desc">'+esc(m.desc)+'</div></div>'+
+    locSection(m)+detailSections(m);
+  document.getElementById('topbarTitle').textContent=m.title;
+  document.getElementById('topbarSubtitle').textContent=m.vendor||'';
+  location.hash='#m-'+m.id;window.scrollTo(0,0);
+  syncSidebarActive(id);
+}
+function toggleMark(id){
+  if(isDone(id))lsDel('mark-'+id);else lsSet('mark-'+id,'1');
+  updateProgress();buildSidebar();syncSidebarActive(id);
+  var m=MODEL_DB.find(function(x){return x.id===id});
+  var b=document.getElementById('dhMark');
+  if(b){b.className='dh-mark'+(isDone(id)?' done':'');b.textContent=isDone(id)?'✓ '+CONFIG.markWord:'标记「'+CONFIG.markWord+'」'}
+  var card=document.querySelector('.m-card[data-id="'+id+'"]');if(card)card.classList.toggle('done',isDone(id));
+  toast(isDone(id)?'已标记：'+CONFIG.markWord:'已取消标记');
+}
+function syncSidebarActive(id){document.querySelectorAll('#sbNav .sb-item').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-id')===id)})}
+function showDashboard(){
+  document.getElementById('guideDetail').classList.remove('active');
+  document.getElementById('dashboardView').style.display='block';
+  document.getElementById('topbarTitle').textContent=CONFIG.title;
+  document.getElementById('topbarSubtitle').textContent=CONFIG.subtitle;
+  history.replaceState(null,'','#');renderDashboard();
+  document.querySelectorAll('#sbNav .sb-item').forEach(function(el){el.classList.remove('active')});
+  window.scrollTo(0,0);
+}
+function onSearch(v){state.q=v.trim();document.getElementById('sbSearchInput').value=v;document.getElementById('topbarSearchInput').value=v;renderDashboard()}
+function clearFilters(){state.cat='all';state.g2='all';state.q='';document.getElementById('sbSearchInput').value='';document.getElementById('topbarSearchInput').value='';renderAll()}
+function copyText(t,btn){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='✓';setTimeout(function(){btn.textContent=o},1200)}toast('已复制到剪贴板')})}
+function sharePage(){var u=location.href;if(navigator.share){navigator.share({title:CONFIG.title,url:u}).catch(function(){})}else{navigator.clipboard.writeText(u);toast('页面链接已复制')}}
+function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalOverlay').classList.add('active')}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('active')}
+function exportMarks(){
+  var data={app:CONFIG.brand,exported:new Date().toISOString(),marks:{}};
+  MODEL_DB.forEach(function(m){if(isDone(m.id))data.marks[m.id]=1});
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=CONFIG.favicon+'-marks.json';a.click();URL.revokeObjectURL(a.href);
+  toast('已导出 '+Object.keys(data.marks).length+' 条标记');
+}
+function importMarks(){var inp=document.getElementById('importFile');inp.value='';inp.click()}
+document.getElementById('importFile').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var data=JSON.parse(r.result);var n=0;
+    MODEL_DB.forEach(function(m){var id=m.id;if(data.marks&&data.marks[id]){lsSet('mark-'+id,'1');n++}});
+    updateProgress();buildSidebar();renderDashboard();toast('已导入 '+n+' 条标记');closeModal()}catch(err){toast('导入失败：JSON 解析错误')}};
+  r.readAsText(f);
+});
+function resetMarks(){openModal('重置全部标记','<div>将清除所有「'+CONFIG.markWord+'」标记，此操作不可恢复，确认继续？</div><div class="m-actions"><button onclick="closeModal()">取消</button><button class="danger" onclick="doReset()">确认重置</button></div>')}
+function doReset(){var keys=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(CONFIG.lsPrefix+'mark-')===0)keys.push(k)}keys.forEach(function(k){localStorage.removeItem(k)});updateProgress();buildSidebar();renderDashboard();closeModal();toast('已重置全部标记')}
+function renderAll(keepScroll){renderFilters();buildSidebar();renderDashboard();if(!keepScroll)window.scrollTo(0,0)}
+function init(){
+  document.getElementById('sbLogoText').textContent=CONFIG.brand;
+  document.getElementById('sbLogoSub').textContent=CONFIG.logoSub;
+  document.getElementById('sbLogoIcon').textContent=CONFIG.logo;
+  document.getElementById('topbarTitle').textContent=CONFIG.title;
+  document.getElementById('topbarSubtitle').textContent=CONFIG.subtitle;
+  document.getElementById('dashTitle').textContent=CONFIG.title;
+  document.getElementById('dashDesc').textContent=CONFIG.desc;
+  document.getElementById('dashNote').innerHTML='<b>ℹ 数据说明</b>　'+esc(CONFIG.note);
+  document.getElementById('sbProgLabel').textContent=CONFIG.markWord+'进度';
+  renderStats();renderAll();updateProgress();updateClock();
+  var h=location.hash;
+  if(h&&h.indexOf('#m-')===0){var id=h.slice(3);if(MODEL_DB.some(function(m){return m.id===id}))showModel(id)}
+  window.addEventListener('hashchange',function(){var hh=location.hash;if(!hh||hh==='#'){showDashboard()}else if(hh.indexOf('#m-')===0){var id=hh.slice(3);if(MODEL_DB.some(function(m){return m.id===id}))showModel(id)}});
+}
+document.addEventListener('DOMContentLoaded',init);
+
+</script>
+</body>
+</html>

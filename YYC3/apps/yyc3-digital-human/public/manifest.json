@@ -1,0 +1,44 @@
+{
+  "name": "YYC³ Digital Human · MiniMax-H3 工作台",
+  "short_name": "YYC³ Digital Human",
+  "description": "YYC³ Digital Human — 数字人/视频生成 M4 本地生产线控制面 · 产线时钟 · 批次闭环",
+  "theme_color": "#060e1f",
+  "background_color": "#060e1f",
+  "display": "standalone",
+  "orientation": "any",
+  "scope": "/",
+  "start_url": "/",
+  "id": "/",
+  "categories": ["utilities", "productivity"],
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "yyc3-icons/Web%20App/android-chrome-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/android-chrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/android-chrome-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/favicon-16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "yyc3-icons/Web%20App/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

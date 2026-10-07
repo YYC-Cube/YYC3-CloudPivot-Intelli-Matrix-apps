@@ -1,0 +1,48 @@
+import { defineConfig } from "vitest/config";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+  test: {
+    globals: false,
+    include: ["src/app/__tests__/**/*.test.{ts,tsx}"],
+    testTimeout: 10000,
+
+    environment: "jsdom",
+
+    setupFiles: ["src/app/__tests__/setup.ts"],
+
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "text-summary", "lcov", "json-summary"],
+      reportsDirectory: "./coverage",
+      include: [
+        "src/app/lib/**/*.ts",
+        "src/app/hooks/**/*.ts",
+        "src/app/components/**/*.tsx",
+        "src/app/types/**/*.ts",
+      ],
+      exclude: [
+        "src/app/components/ui/**",
+        "src/app/components/figma/**",
+        "src/app/docs/**",
+        "src/app/__tests__/**",
+      ],
+      // 门槛（2026-10-07 覆盖率 80% 专项）：实测 80.15/80.56/64.44/78.73（3,506/3,506 全绿），
+      // 向下取整锁底线；lines 达成 80% 目标（死代码 -1,907 行 + 四套件）。
+      thresholds: {
+        lines: 80,
+        functions: 80,
+        branches: 64,
+        statements: 78,
+      },
+    },
+  },
+});

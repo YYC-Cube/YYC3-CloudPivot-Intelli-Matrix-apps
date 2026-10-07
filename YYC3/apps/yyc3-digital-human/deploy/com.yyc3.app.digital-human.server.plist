@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  YYC³ Digital Human · MiniMax-H3 工作台 — macOS LaunchAgent（开机自启 + 崩溃自愈）
+  日志: /Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/logs/digital-human-launchd.log
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.yyc3.app.digital-human.server</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/node</string>
+        <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/apps/yyc3-digital-human/deploy/server.mjs</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/apps/yyc3-digital-human</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PORT</key>
+        <string>3628</string>
+        <key>HOST</key>
+        <string>0.0.0.0</string>
+        <key>OLLAMA_HOST</key>
+        <string>127.0.0.1</string>
+        <key>OLLAMA_PORT</key>
+        <string>11434</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/logs/digital-human-launchd.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/my/YYC3-CloudPivot-Intelli-Matrix/YYC3/logs/digital-human-launchd.log</string>
+</dict>
+</plist>

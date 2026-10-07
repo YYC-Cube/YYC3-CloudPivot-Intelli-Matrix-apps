@@ -1,0 +1,35 @@
+# ═══ YYC³ 家族仓库 .gitignore（2026-10-07 推送版）═══
+
+# 依赖与构建产物（yyc3-22 同步后 pnpm i / pnpm build 重建）
+node_modules/
+dist/
+dist-electron/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# 归档区（源 4 副本 + Token-Console 已归档件，按指令不推送）
+_archive/
+
+# 运行时与日志
+logs/
+*.log
+launchd-*.log
+
+# 环境与密钥（.env.example 已入库；.env 含本机配置不入库）
+.env
+.env.local
+.env.*.local
+
+# 工具链内部目录
+.mimosa/
+.v2c/
+.video_agent/
+.zcode/
+.pnpm-store/
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db
