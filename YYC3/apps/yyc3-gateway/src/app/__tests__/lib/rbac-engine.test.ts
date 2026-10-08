@@ -29,12 +29,12 @@ import {
 } from "../../lib/rbac/engine";
 
 describe("RBAC schema", () => {
-  it("默认策略：八角色 × 十四路由 × 命令注册表完整", () => {
+  it("默认策略：八角色 × 十八路（AI 智能三页注册）× 命令注册表完整", () => {
     const policy = createDefaultPolicy();
     expect(policy.version).toBe(RBAC_SCHEMA_VERSION);
     expect(policy.roles).toHaveLength(8);
     // gateway 域化 13 → +/keys 回移（Token-Console 归档前置）14 条路由（范式 12 有意变更断言）
-    expect(policy.routes).toHaveLength(15); // +/mcp（E4 市场）
+    expect(policy.routes).toHaveLength(18); // +/mcp（E4 市场）
     expect(policy.commands).toHaveLength(16); // +mcp:invoke（E4）
     expect(Object.keys(policy.grants)).toHaveLength(8);
   });

@@ -78,7 +78,7 @@ describe("lib/agent/agents - All 8 Agent Implementations", () => {
     it("should have correct config", () => {
       const agent = new BoleroAgent();
       expect(agent.agentId).toBe("bolero");
-      expect(agent.displayName).toBe("千里·伯乐");
+      expect(agent.displayName).toBe("知遇·伯乐");
     });
 
     it("should execute with recommendation step", async () => {

@@ -82,6 +82,8 @@ const enUS: TranslationKeys = {
     keys: "Virtual Keys",
     catOps: "Operations",
     catAI: "AI",
+    matrix: "API Matrix",
+    aiAssist: "AI Assist",
     catDev: "Dev Tools",
     catAdmin: "Admin",
     catAIFamily: "AI Family",

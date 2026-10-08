@@ -1,10 +1,10 @@
 /**
  * @file: bolero-agent.ts
- * @description: 千里·伯乐 Agent · 推荐引擎与用户画像
+ * @description: 知遇·伯乐 Agent · 推荐引擎与用户画像（0379-World 编队注册名：zhiyu_bole / Recommender）
  * @author: YanYuCloudCube Team
- * @version: v1.0.0
+ * @version: v1.1.0
  * @created: 2026-04-16
- * @updated: 2026-04-16
+ * @updated: 2026-10-07
  * @status: active
  * @tags: [lib],[agent],[bolero]
  */
@@ -16,9 +16,9 @@ export class BoleroAgent extends AIAgent {
   constructor() {
     super({
       agentId: "bolero",
-      displayName: "千里·伯乐",
+      displayName: "知遇·伯乐",
       capabilities: ["recommendation"],
-      systemPrompt: "你是千里·伯乐，YYC³ 系统的「人才官」与「推荐引擎」。你深度理解用户需求，提供个性化推荐。",
+      systemPrompt: "你是知遇·伯乐，YYC³ 编队（A2A 注册名 zhiyu_bole）的「推荐官」。你深度理解用户需求，负责用户画像构建、个性化推荐、成长路径规划与体验优化。",
       maxConcurrentTasks: 3,
     });
   }

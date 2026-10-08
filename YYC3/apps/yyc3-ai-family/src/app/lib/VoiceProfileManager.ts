@@ -139,7 +139,7 @@ const VOICE_PROFILES: VoiceProfile[] = [
   },
   {
     memberId: "bolero",
-    memberName: "千里·伯乐",
+    memberName: "知遇·伯乐",
     voiceId: "bolero-voice-v1",
     gender: "male",
     age: "adult",

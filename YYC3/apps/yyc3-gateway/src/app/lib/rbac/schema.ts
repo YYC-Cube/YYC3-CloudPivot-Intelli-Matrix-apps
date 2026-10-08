@@ -105,6 +105,9 @@ export const DEFAULT_ROUTES: RbacRouteDef[] = [
   { path: "/theme", label: "主题定制", app: "gateway" },
   { path: "/performance", label: "性能监控", app: "gateway" },
   { path: "/rbac", label: "RBAC 策略", app: "gateway" },
+  { path: "/matrix", label: "API 矩阵", app: "gateway" },
+  { path: "/ai", label: "AI 辅助决策", app: "gateway" },
+  { path: "/ai-diagnosis", label: "AI 诊断", app: "gateway" },
 ];
 
 export const DEFAULT_COMMANDS: RbacCommandDef[] = [

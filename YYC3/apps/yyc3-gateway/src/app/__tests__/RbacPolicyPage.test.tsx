@@ -42,10 +42,10 @@ describe("RbacPolicyPage 组件", () => {
     expect(screen.getByTestId("rbac-summary")).toBeInTheDocument();
     expect(screen.getByTestId("rbac-summary-version")).toHaveTextContent("1.0.0");
     expect(screen.getByTestId("rbac-summary-roles")).toHaveTextContent("8");
-    expect(screen.getByTestId("rbac-summary-routes")).toHaveTextContent("15");
+    expect(screen.getByTestId("rbac-summary-routes")).toHaveTextContent("18");
     expect(screen.getByTestId("rbac-summary-commands")).toHaveTextContent("16");
-    // 默认 updatedAt 为 2026-10-07T00:00:00.000Z，摘要以本地化简写展示日期部分
-    expect(screen.getByTestId("rbac-summary-updated")).toHaveTextContent("2026-10-07");
+    // 摘要展示 policy.updatedAt 的日期部分；策略默认值取当日，断言用动态日期（防日期滚动脆弱）
+    expect(screen.getByTestId("rbac-summary-updated")).toHaveTextContent(new Date().toISOString().slice(0, 10));
   });
 
   it("非法 JSON：预览报错、确认按钮不可用且点击无副作用", () => {

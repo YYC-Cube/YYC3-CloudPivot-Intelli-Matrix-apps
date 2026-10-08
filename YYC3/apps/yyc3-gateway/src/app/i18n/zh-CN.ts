@@ -80,6 +80,8 @@ const zhCN = {
     keys: "虚拟密钥",
     catOps: "运维管理",
     catAI: "AI 智能",
+    matrix: "API 矩阵",
+    aiAssist: "AI 辅助决策",
     catDev: "开发工具",
     catAdmin: "系统管理",
     catAIFamily: "AI Family",

@@ -84,11 +84,11 @@ function generateMockResponse(userMsg: string): string {
   const lower = userMsg.toLowerCase();
 
   if (lower.includes("状态") || lower.includes("总览") || lower.includes("上游")) {
-    return `## 网关状态报告\n\n**时间**: ${new Date().toLocaleString("zh-CN")}\n\n| 上游 | 状态 | TTFT P95 | QPS |\n|------|------|----------|-----|\n| deepseek-v4-flash (DGX×2) | 🟢 主用 | 380ms | ~3,200 |\n| embeddings-1024 (N2) | 🟢 正常 | 45ms | ~800 |\n| rerank (N2) | 🟢 正常 | 60ms | ~300 |\n| shadow-candidate | 🟡 Shadow 观察中 | 420ms | 5% 流量 |\n\n**建议**: shadow-candidate TTFT 劣于主用 10%，建议维持 Shadow 观察至窗口结束。`;
+    return `## 网关状态报告\n\n**时间**: ${new Date().toLocaleString("zh-CN")}\n\n| 上游 | 状态 | TTFT P95 | QPS |\n|------|------|----------|-----|\n| deepseek-v4-flash (N1 :8001 TP=2) | 🟢 主用 | 420ms | ~3,200 |\n| NAS Ollama 本地池 (:11434) | 🟢 备用 | 860ms | ~760 |\n| Qwen3-Embedding-8B (N2 :8100) | 🟡 恢复中 | — | — |\n| Qwen3-Reranker-8B (N2 :8101) | 🟡 恢复中 | — | — |\n| GLM-5.3-Flash (Shadow 轮换位) | 🟡 Shadow 观察中 | 480ms | 5% 流量 |\n\n**建议**: embed/rerank 容器化迁移完成后接入 /v1/embeddings、/v1/rerank（A 线 P2）；Shadow 维持观察至窗口结束。`;
   }
 
   if (lower.includes("路由") || lower.includes("回退") || lower.includes("模型")) {
-    return `## 模型路由诊断\n\n**当前主用**: deepseek-v4-flash（TP=2 双 GB10）\n**回退链**: deepseek-v4-flash → embeddings 兼容通道 → 排队\n\n**诊断步骤**:\n1. Registry 心跳 → 全部正常 ✅\n2. Canary 窗口 → 失败 0/5（阈值 5 次/2min）✅\n3. X-YYC3-Upstream 契约 → 透传正确 ✅\n\n**结论**: 路由链健康，无需人工干预。`;
+    return `## 模型路由诊断\n\n**当前主用**: deepseek-v4-flash（N1 :8001 · vllm TP=2）\n**回退链**: 旗舰 → Qwen3.8-Flash-Next（在途） → NAS Ollama 本地池 → 云端兜底\n\n**诊断步骤**:\n1. Registry 心跳 → 全部正常 ✅\n2. Canary 窗口 → 失败 0/5（阈值 5 次/2min）✅\n3. X-YYC3-Upstream 契约 → 透传正确 ✅\n\n**结论**: 路由链健康，无需人工干预。`;
   }
 
   if (lower.includes("配额") || lower.includes("预算") || lower.includes("用量")) {

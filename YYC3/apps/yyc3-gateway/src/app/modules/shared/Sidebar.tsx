@@ -28,6 +28,8 @@ import {
   ShieldCheck,
   Users,
   Blocks,
+  BrainCircuit,
+  Sparkles,
 } from "lucide-react";
 import * as React from "react";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
@@ -68,6 +70,16 @@ const NAV_CATEGORIES: NavCategory[] = [
       { key: "nav.canary", path: "/canary", icon: GitBranch },
       { key: "nav.keys", path: "/keys", icon: KeyRound },
       { key: "nav.prometheus", path: "/prometheus", icon: Radio },
+    ],
+  },
+  {
+    id: "ai",
+    labelKey: "nav.catAI",
+    icon: BrainCircuit,
+    children: [
+      { key: "nav.matrix", path: "/matrix", icon: Radar },
+      { key: "nav.aiAssist", path: "/ai", icon: Sparkles },
+      { key: "nav.aiDiagnostics", path: "/ai-diagnosis", icon: BrainCircuit },
     ],
   },
   {

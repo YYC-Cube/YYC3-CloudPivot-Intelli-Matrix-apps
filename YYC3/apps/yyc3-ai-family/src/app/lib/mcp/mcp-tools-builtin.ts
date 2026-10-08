@@ -287,11 +287,11 @@ export const BUILTIN_AGENT_CONFIGS: MCPAgentConfig[] = [
   },
   {
     agentId: "bolero",
-    displayName: "千里·伯乐",
+    displayName: "知遇·伯乐",
     description: "推荐引擎与用户画像",
     capabilities: { tools: true },
     tools: BOELRO_TOOLS,
-    systemPrompt: "你是千里·伯乐，YYC³ 系统的「人才官」与「推荐引擎」。你深度理解用户需求，提供个性化推荐。",
+    systemPrompt: "你是知遇·伯乐，YYC³ 系统的「人才官」与「推荐引擎」。你深度理解用户需求，提供个性化推荐。",
   },
   {
     agentId: "meta-oracle",

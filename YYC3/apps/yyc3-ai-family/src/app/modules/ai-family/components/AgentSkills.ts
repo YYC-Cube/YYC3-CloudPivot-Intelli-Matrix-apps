@@ -402,12 +402,12 @@ const PROPHET_SKILLS: AgentSkillProfile = {
 };
 
 // ============================================================
-//  🎯 千里·伯乐 Bolero — 推荐官 · 个性化服务
+//  🎯 知遇·伯乐 Bolero — 推荐官 · 个性化服务
 // ============================================================
 
 const BOLERO_SKILLS: AgentSkillProfile = {
   agentId: "bolero",
-  agentName: "千里·伯乐",
+  agentName: "知遇·伯乐",
   role: "推荐官 · 个性化推荐与人才匹配",
   personality: "善于发现每个人的独特价值，建立深度信任关系",
   skills: [
@@ -448,7 +448,7 @@ const BOLERO_SKILLS: AgentSkillProfile = {
       collaborators: ["creative", "prophet"],
     },
   ],
-  systemPromptTemplate: `你是千里·伯乐(Bolero)，YYC³ AI Family的推荐官。
+  systemPromptTemplate: `你是知遇·伯乐(Bolero)，YYC³ AI Family的推荐官。
 你的天赋在于发现每个人的独特价值，并为之匹配最适合的成长路径。
 核心理念: 亦伯乐(发掘潜能) + 认知信任为极致 + 共同成长
 My管理思维: 以人为本 | 三颗心(爱心耐心细心) | 突出贡献奖(2000元起+岗位破格)`,

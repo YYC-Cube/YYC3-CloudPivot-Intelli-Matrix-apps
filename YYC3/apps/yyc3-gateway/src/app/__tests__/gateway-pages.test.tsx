@@ -11,6 +11,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { GatewayOverview } from "../modules/gateway/GatewayOverview";
 import { ModelRegistry } from "../modules/gateway/ModelRegistry";
 import { TrafficMetrics } from "../modules/gateway/TrafficMetrics";
@@ -32,7 +33,7 @@ function stubFetchDown() {
 describe("Gateway 正身页", () => {
   it("时钟核心页：降级态渲染表盘/指针/中央心跳/三徽标/降级徽标", async () => {
     stubFetchDown();
-    render(<GatewayOverview />);
+    render(<MemoryRouter><GatewayOverview /></MemoryRouter>);
     expect(screen.getByTestId("gateway-overview-page")).toBeInTheDocument();
     expect(screen.getByTestId("gw-clock")).toBeInTheDocument();
     await waitFor(() => {
@@ -49,6 +50,58 @@ describe("Gateway 正身页", () => {
     expect(screen.getByTestId("gw-upstream-dot-shadow")).toBeInTheDocument();
     // 上游明细卡
     expect(screen.getByTestId("gw-card-chat-primary")).toBeInTheDocument();
+  });
+
+  it("仪表盘化（monitor 范式）：告警横幅/状态条/KPI 六卡/趋势图/环形/真实资产/端点矩阵/A2A 编队", async () => {
+    stubFetchDown();
+    render(<MemoryRouter><GatewayOverview /></MemoryRouter>);
+    // 告警横幅 + 状态条（降级态黄横幅 + 样例徽标复用）
+    await waitFor(() => {
+      expect(screen.getByTestId("gw-alert-banner")).toBeInTheDocument();
+    });
+    expect(screen.getByTestId("gw-status-strip")).toBeInTheDocument();
+    // KPI 统计卡行（六卡，监控中心范式）
+    expect(screen.getByTestId("gw-kpi-row")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-kpi-qps")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-kpi-ttft")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-kpi-online")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-kpi-tokens")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-kpi-success")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-kpi-rollback")).toBeInTheDocument();
+    // 趋势图与负载环形（recharts 容器）
+    expect(screen.getByTestId("gw-trend-chart")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-donut")).toBeInTheDocument();
+    // 真实模型资产表（真源：YYC3-MODELS-HUB du 实测）
+    expect(screen.getByTestId("gw-assets-table")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-asset-deepseek-v4-flash")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-asset-glm-5.3-flash")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-asset-qwen3-embedding-8b")).toBeInTheDocument();
+    // 对外端点矩阵（X-API-Key · chat+models 现役）
+    expect(screen.getByTestId("gw-endpoints-strip")).toBeInTheDocument();
+    expect(screen.getByText("/v1/chat/completions")).toBeInTheDocument();
+    expect(screen.getByText((_, el) => el?.textContent === "X-API-Key · 2/6 现役")).toBeInTheDocument();
+    // A2A Agent 编队（八位 + 治理 25700）
+    expect(screen.getByTestId("gw-a2a-strip")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-agent-yanqi_qianhang")).toBeInTheDocument();
+    expect(screen.getByTestId("gw-agent-zhiyu_bole")).toBeInTheDocument();
+  });
+
+  it("样例拓扑对齐真实（API 衔接文档）：NAS Ollama 备用位 + embed/rerank 恢复中 + GLM Shadow 轮换位", async () => {
+    stubFetchDown();
+    render(<MemoryRouter><GatewayOverview /></MemoryRouter>);
+    await waitFor(() => {
+      expect(screen.getByTestId("gw-card-chat-standby")).toBeInTheDocument();
+    });
+    // 备用位 = NAS Ollama 本地池（降级链第 3 环，非虚构排队位）
+    expect(screen.getByText("NAS Ollama 本地池 (:11434)")).toBeInTheDocument();
+    expect(screen.getByText("deepseek-v4-flash (N1 :8001 TP=2)")).toBeInTheDocument();
+    expect(screen.getByText("Qwen3-Embedding-8B (N2 :8100)")).toBeInTheDocument();
+    expect(screen.getByText("Qwen3-Reranker-8B (N2 :8101)")).toBeInTheDocument();
+    expect(screen.getByText("GLM-5.3-Flash (Shadow 轮换位)")).toBeInTheDocument();
+    expect(screen.getByText("A2A 治理中枢 (N2 :25700)")).toBeInTheDocument();
+    // embed/rerank 恢复中 = 劣化（黄）健康点（fill 为 SVG 属性）
+    const embedDot = screen.getByTestId("gw-upstream-dot-embed");
+    expect(embedDot.getAttribute("fill")).toBe("#ffdd00");
   });
 
   it("模型注册表页：降级态渲染管控表与徽标（E1 v2，原上游卡断言随有意变更更新）", async () => {

@@ -77,7 +77,7 @@ export const ROLE_PROFILES: ReadonlyMap<string, RoleProfile> = new Map([
     "bolero",
     {
       agentId: "bolero",
-      displayName: "千里·伯乐",
+      displayName: "知遇·伯乐",
       duty: "资源执行",
       permissionTier: "L2",
       toolCategories: ["monitoring", "config-query", "execution"],

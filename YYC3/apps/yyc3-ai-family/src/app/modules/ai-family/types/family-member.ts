@@ -125,6 +125,12 @@ export interface UnifiedFamilyMember {
 
   // ── 业务角色映射（可选） ──
   businessRole?: string;             // 酒店等业务子系统角色标识
+
+  // ── 0379-World A2A 注册身份（可选 · 真源：YYC3-0379-World/docs/YYC3-多端部署-Agent代码） ──
+  registryId?: string;               // Python 侧注册 id，如 "yanqi_qianhang"
+  layer?: "decision" | "core" | "business";  // 三层架构：决策中枢层/核心保障层/业务执行层
+  reactSteps?: number[];             // ReAct-C 九步闭环中的执行步号
+  a2aPort?: number;                  // N2 容器端口（:25600-07）
 }
 
 // ============================================================

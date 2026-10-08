@@ -59,9 +59,9 @@ describe("Sidebar Component", () => {
     // Category labels appear in both the category header and child items
     expect(screen.getAllByText(/nav.catGateway/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/nav.catAdmin/i).length).toBeGreaterThan(0);
-    // catMonitor/catAI 已随 gateway 裁剪移交（范式 12 改写）
+    // catAI 已随 Token-Console 设计移植回归（YYC3-PANEL-AUDIT-20261008-001）
+    expect(screen.getAllByText(/nav.catAI/i).length).toBeGreaterThan(0);
     expect(screen.queryByText(/nav.catMonitor/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/nav.catAI/i)).not.toBeInTheDocument();
   });
 
   it("should call onToggle when toggle button is clicked", () => {

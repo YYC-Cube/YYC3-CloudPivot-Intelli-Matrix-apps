@@ -101,6 +101,15 @@ const RbacPolicyPage = lazy(() =>
 const GatewayOverviewPage = withSuspense(GatewayOverview, "GatewayOverview");
 const ModelRegistryPage = withSuspense(ModelRegistry, "ModelRegistry");
 const TrafficMetricsPage = withSuspense(TrafficMetrics, "TrafficMetrics");
+const AiMatrixPage = lazy(() =>
+  import("./modules/aiconsole/ModelProviderPanel").then((m) => ({ default: m.ModelProviderPanel }))
+);
+const AiAssistPage = lazy(() =>
+  import("./modules/aiconsole/AISuggestionPanel").then((m) => ({ default: m.AISuggestionPanel }))
+);
+const AiDiagnosisPage = lazy(() =>
+  import("./modules/aiconsole/AIDiagnostics").then((m) => ({ default: m.AIDiagnostics }))
+);
 const McpMarketPage = lazy(() =>
   import("./modules/gateway/McpMarketPage").then((m) => ({ default: m.McpMarketPage })),
 );
@@ -129,6 +138,9 @@ export const router = createHashRouter([
       { path: "models", element: <RequirePermission><ModelRegistryPage /></RequirePermission> },
       { path: "traffic", element: <RequirePermission><TrafficMetricsPage /></RequirePermission> },
       { path: "mcp", element: <RequirePermission><McpMarketPage /></RequirePermission> },
+      { path: "matrix", element: <RequirePermission><AiMatrixPage /></RequirePermission> },
+      { path: "ai", element: <RequirePermission><AiAssistPage /></RequirePermission> },
+      { path: "ai-diagnosis", element: <RequirePermission><AiDiagnosisPage /></RequirePermission> },
       { path: "playground", element: <RequirePermission><PlaygroundPage /></RequirePermission> },
       { path: "embeddings", element: <RequirePermission><EmbeddingLabPage /></RequirePermission> },
       { path: "knowledge", element: <RequirePermission><KnowledgeBasePage /></RequirePermission> },
