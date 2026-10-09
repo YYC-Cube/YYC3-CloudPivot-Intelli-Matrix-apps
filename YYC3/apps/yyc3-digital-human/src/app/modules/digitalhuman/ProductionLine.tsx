@@ -13,6 +13,10 @@
  */
 
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
+import { FadeIn } from "../shared/FadeIn";
+import { QuickActionGrid } from "../shared/QuickActionGrid";
+import type { OperationItem } from "../../types";
 import {
   fetchDhManifest,
   STATION_SEQUENCE,
@@ -51,6 +55,25 @@ function stationState(station: StationId, manifest: DhManifest): "green" | "yell
   return manifest.batchesToday > 0 ? "gray" : "gray";
 }
 
+/** 家族快捷操作阵（QuickActionGrid · DH 产线语义） */
+const DH_QUICK_ACTIONS: OperationItem[] = [
+  { id: "open-batches", category: "task", label: "批次管理", description: "数字人批次队列", icon: "FileText", status: "pending" },
+  { id: "open-scores", category: "task", label: "口型评分", description: "lipsync 质量分", icon: "HeartPulse", status: "pending" },
+  { id: "open-review", category: "task", label: "复核台", description: "人工抽检复核", icon: "RefreshCw", status: "pending" },
+  { id: "open-seeds", category: "node", label: "种子库", description: "素材种子管理", icon: "Upload", status: "pending" },
+  { id: "open-engine", category: "node", label: "引擎舱", description: "M4 MPS 推理引擎", icon: "Play", status: "pending" },
+  { id: "open-deliverables", category: "system", label: "交付物", description: "成片归档与导出", icon: "Download", status: "pending" },
+];
+
+const DH_ACTION_ROUTES: Record<string, string> = {
+  "open-batches": "/batches",
+  "open-scores": "/scores",
+  "open-review": "/review",
+  "open-seeds": "/seeds",
+  "open-engine": "/engine",
+  "open-deliverables": "/deliverables",
+};
+
 export function ProductionLine() {
   const [manifest, setManifest] = useState<DhManifest | null>(null);
   const [now, setNow] = useState(() => new Date());
@@ -63,6 +86,12 @@ export function ProductionLine() {
     const t2 = setInterval(() => setNow(new Date()), 1000);
     return () => { alive = false; clearInterval(t1); clearInterval(t2); };
   }, []);
+
+  const navigate = useNavigate();
+  const [executingAction, setExecutingAction] = useState<string | null>(null);
+  const runQuickAction = (id: string) => {
+    if (DH_ACTION_ROUTES[id]) { navigate(DH_ACTION_ROUTES[id]); }
+  };
 
   const current = manifest?.batches.find((b) => b.id === manifest.currentBatchId) ?? manifest?.batches[0] ?? null;
   const currentStation: StationId = current?.station ?? "generate";
@@ -93,6 +122,12 @@ export function ProductionLine() {
         )}
       </div>
 
+      {/* 家族快捷操作阵（QuickActionGrid · FadeIn 错峰） */}
+      <FadeIn delay={0.04} className="mb-4">
+        <QuickActionGrid actions={DH_QUICK_ACTIONS} isExecuting={executingAction} onExecute={runQuickAction} />
+      </FadeIn>
+
+      <FadeIn delay={0.08}>
       {/* 产线时钟 */}
       <div className="flex items-center justify-center" data-testid="dh-clock">
         <svg width="520" height="520" viewBox="0 0 520 520" role="img" aria-label="产线时钟">
@@ -151,8 +186,10 @@ export function ProductionLine() {
           </text>
         </svg>
       </div>
+      </FadeIn>
 
       {/* 站点明细（首帧墙语义：批次卡） */}
+      <FadeIn delay={0.12}>
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {(manifest?.batches ?? []).map((b) => (
           <div key={b.id} data-testid={`dh-batch-card-${b.id}`}
@@ -176,6 +213,8 @@ export function ProductionLine() {
           </div>
         ))}
       </div>
+
+      </FadeIn>
 
       <p className="mt-6 text-xs text-white/35">
         五步闭环：批量生成 → 口型评分 → 人工精评 → 报告分析 → Seed 回写 —— YYC³ Digital Human · MiniMax-H3 工作台

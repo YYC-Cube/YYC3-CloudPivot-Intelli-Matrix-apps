@@ -37,6 +37,7 @@ export { YYC3LogoSvg } from './YYC3LogoSvg';
 // 通用组件
 export { ErrorBoundary } from './ErrorBoundary';
 export { GlassCard } from './GlassCard';
+export { FadeIn } from './FadeIn';
 export { NotFound } from './NotFound';
 export { LanguageSwitcher } from './LanguageSwitcher';
 

@@ -111,7 +111,7 @@
 
 - **审核**：样式五件套/GlassCard 四应用 md5 同源——差异在页面面板词汇层与信息架构层（gateway 丢失「AI 智能」分类、Token-Console AI 三页未复用、Overview 缺家族动效/快捷阵）；报告=`YYC3-三新应用面板风格审核报告.md`（trace YYC3-PANEL-AUDIT-20261008-001）
 - **gateway 整改完成**：aiconsole 30 件整体移植（API 矩阵/AI 辅助决策/AI 诊断三页 + RBAC 注册 + Sidebar 三分类）+ FadeIn/QuickActionGrid 家族面板接入 Overview；**gateway 新基线 3,373/0**（tsc 0 · build 514ms · dev 3227=200）
-- ⏳ **DH/CD 面板整改列后续批**（同路径，35+34 页）
+- ⏳ ~~**DH/CD 面板整改列后续批**~~ → **✅ 已闭环（2026-10-09）**：DH FadeIn+快捷阵接入产线首页（395/0 · 3228=200）；CD 判定家族原生免接入（2,625/0 · 3229=200）；附带 RBAC 日期断言家族缺陷双应用推广修复。三新应用面板整改全序列收官，详见审核报告第六节。
 
 ---
 
