@@ -13,7 +13,25 @@
  * - 五步闭环：批量生成 → 口型评分 → 人工精评 → 报告分析 → Seed 回写
  */
 
-export const DH_MANIFEST_URL = "/api/dh/manifest";
+/** 环境读取（缺失回落，家族 env 垫片口径） */
+function envRaw(key: string): string {
+  const meta = import.meta as unknown as { env?: Record<string, string | undefined> };
+  return meta.env?.[key] ?? "";
+}
+
+/**
+ * E1 真连桥 URL 解析：VITE_DH_MANIFEST_URL（跨域直连产线）优先，
+ * 缺省同源反代 /api/dh/manifest（deploy/server.mjs 按 DH_MANIFEST_UPSTREAM 转发）。
+ */
+export function resolveDhManifestUrl(): string {
+  return envRaw("VITE_DH_MANIFEST_URL") || "/api/dh/manifest";
+}
+
+export function resolveDhEngineUrl(): string {
+  return envRaw("VITE_DH_ENGINE_URL") || "/api/dh/engine";
+}
+
+export const DH_MANIFEST_URL = resolveDhManifestUrl();
 
 export type StationId =
   | "generate"
@@ -110,7 +128,7 @@ async function fetchWithTimeout(url: string, timeoutMs = 4000): Promise<Response
 /** 产线清单：真连成功 degraded:false；任何失败降级样例 */
 export async function fetchDhManifest(): Promise<DhManifest> {
   try {
-    const res = await fetchWithTimeout(DH_MANIFEST_URL);
+    const res = await fetchWithTimeout(resolveDhManifestUrl());
     if (!res.ok) { throw new Error(`HTTP ${res.status}`); }
     const data = (await res.json()) as Partial<DhManifest>;
     const batches = Array.isArray(data.batches) ? data.batches : [];
@@ -153,7 +171,7 @@ export const SAMPLE_ENGINE: EngineHealth = {
 
 export async function fetchEngineHealth(): Promise<EngineHealth> {
   try {
-    const res = await fetchWithTimeout("/api/dh/engine");
+    const res = await fetchWithTimeout(resolveDhEngineUrl());
     if (!res.ok) { throw new Error(`HTTP ${res.status}`); }
     const data = (await res.json()) as EngineHealth;
     return { ...data, degraded: false };

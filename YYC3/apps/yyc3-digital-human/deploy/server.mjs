@@ -26,6 +26,7 @@
  */
 
 import http from "node:http";
+import https from "node:https";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -54,6 +55,12 @@ const DIST_DIR = path.resolve(__dirname, process.env.DIST_DIR || "../dist");
 
 /** Ollama 代理前缀 */
 const OLLAMA_PROXY_PREFIX = "/api/v1/llm/ollama";
+
+// ── E1 manifest 真连桥（YYC3-PANEL 后续批）：产线上游就位后以环境变量接入，缺省 503 → 浏览器降级样例 ──
+const DH_MANIFEST_UPSTREAM = process.env.DH_MANIFEST_UPSTREAM || "";
+const DH_ENGINE_UPSTREAM = process.env.DH_ENGINE_UPSTREAM || "";
+const DH_MANIFEST_PROXY_PREFIX = "/api/dh";
+const DH_PROXY_TIMEOUT_MS = 6000;
 
 /** MIME 类型映射 */
 const MIME_TYPES = {
@@ -93,6 +100,43 @@ function setCorsHeaders(res) {
 // ============================================================
 // Ollama 反向代理
 // ============================================================
+
+/**
+ * E1: 将请求代理到产线上游全 URL（http/https 自适应 · 超时 6s）
+ */
+function proxyToUpstream(req, res, upstreamUrl, label) {
+  let target;
+  try {
+    target = new URL(upstreamUrl);
+  } catch {
+    res.writeHead(502, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ ok: false, error: `${label} upstream URL invalid` }));
+    return;
+  }
+  const transport = target.protocol === "https:" ? https : http;
+  const proxyOptions = {
+    hostname: target.hostname,
+    port: target.port || (target.protocol === "https:" ? 443 : 80),
+    path: `${target.pathname}${target.search}`,
+    method: req.method,
+    headers: { ...req.headers, host: target.host },
+    timeout: DH_PROXY_TIMEOUT_MS,
+  };
+  delete proxyOptions.headers["origin"];
+  delete proxyOptions.headers["referer"];
+  const proxyReq = transport.request(proxyOptions, (proxyRes) => {
+    res.writeHead(proxyRes.statusCode || 200, proxyRes.headers);
+    proxyRes.pipe(res, { end: true });
+  });
+  proxyReq.on("timeout", () => proxyReq.destroy(new Error("upstream timeout")));
+  proxyReq.on("error", (err) => {
+    if (!res.headersSent) {
+      res.writeHead(503, { "Content-Type": "application/json" });
+    }
+    res.end(JSON.stringify({ ok: false, error: `${label} upstream unreachable`, detail: String(err?.message ?? err) }));
+  });
+  req.pipe(proxyReq, { end: true });
+}
 
 /**
  * 将 /api/v1/llm/ollama/xxx 代理到 http://OLLAMA_HOST:OLLAMA_PORT/api/xxx
@@ -357,6 +401,22 @@ const server = http.createServer((req, res) => {
     proxyToOllama(req, res, subPath);
     const ts = new Date().toISOString().slice(11, 19);
     console.log(`[${ts}] PROXY ${method} ${urlPath} → ollama:${OLLAMA_PORT}/api/${subPath}`);
+    return;
+  }
+
+  // ── E1 manifest 真连桥：/api/dh/manifest · /api/dh/engine ──
+  if (urlPath === "/api/dh/manifest" || urlPath === "/api/dh/engine") {
+    const isManifest = urlPath === "/api/dh/manifest";
+    const upstream = isManifest ? DH_MANIFEST_UPSTREAM : DH_ENGINE_UPSTREAM;
+    setCorsHeaders(res);
+    if (!upstream) {
+      res.writeHead(503, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ ok: false, error: `${isManifest ? "DH_MANIFEST_UPSTREAM" : "DH_ENGINE_UPSTREAM"} 未配置（样例降级由前端接管）` }));
+    } else {
+      proxyToUpstream(req, res, upstream, isManifest ? "manifest" : "engine");
+      const ts = new Date().toISOString().slice(11, 19);
+      console.log(`[${ts}] PROXY ${method} ${urlPath} → 产线上游`);
+    }
     return;
   }
 

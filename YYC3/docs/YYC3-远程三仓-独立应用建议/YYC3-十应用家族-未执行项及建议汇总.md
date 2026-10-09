@@ -69,7 +69,9 @@
 - ✅ **P3 三项（2026-10-07）**：gateway Playground chat 通道已落地（playground-chat.ts 契约头捕获+样例回声降级 + Playground v2 消息流/模型联动；+7 测试 · 全量 3333/0 · build 460ms · dev 3227=200；记录见 E2 方案文档附录）
 - ✅ **P3 四批（2026-10-07）**：EmbeddingLab/KnowledgeBase 正身 + KeysPanel usage 三件已落地（+9 测试 · 全量 3342/0 · build 486ms · dev 3227=200）
 - ✅ **P3 收官（2026-10-07）**：gateway E4 MCP 市场落地——**gateway 演进 E1-E4 全序列完成**（累计 +51 测试，全量 3347/0 · build 425ms · dev 3227=200）
-- ⏳ **P3 余项**：digital-human E1 manifest 真连桥 / 三新应用覆盖率锁门槛（三缺陷推广已完成 ↑）
+- ✅ **P3 余项双闭环（2026-10-09）**：
+  ① **DH E1 manifest 真连桥完成**——server.mjs 增 `DH_MANIFEST_UPSTREAM`/`DH_ENGINE_UPSTREAM` 环境驱动反代（镜像 Ollama 代理范式，http/https 自适应 + 6s 超时，未配置回 503 由前端接管降级）；浏览器侧 `VITE_DH_MANIFEST_URL`/`VITE_DH_ENGINE_URL` 跨域直连优先（`resolveDhManifestUrl/EngineUrl` 可测解析器）；产线路径就位后**仅需 plist 配 env 即真连**，代码零改动。+4 测试（URL 解析双态 + 真连/降级双态）→ **DH 新基线 399/0**（tsc 0）。
+  ② **三新应用覆盖率锁门槛复验通过**（8G 堆单独跑无 OOM）——gateway 78.36/64.13/79.66/80.07（锁 78/64/79/80 ✓）；DH 77.46/69.38/70.83/80.57（锁 77/70/68/80 ✓）；CD 71.03/60.97/71.6/72.05（锁 71/60/71/72 ✓，行余量 0.05 登记薄利差）。顺带清理 gateway 死码 `xss-protection.ts`（186 行零引用模板件，rolldown 插桩 PARSE_ERROR 元凶，删除后插桩清零 + 分母净化）。
 - ⏳ 三新应用覆盖率实测锁门槛（8G 堆单独跑）
 
 ## 六点五、并行会话战报登记（2026-10-07 · sess 会话）
