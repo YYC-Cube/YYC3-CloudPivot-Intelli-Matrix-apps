@@ -28,7 +28,7 @@ YYC³ 十应用家族 **monorepo**——十个应用同仓共栖，统一演进�
 
 ## 🧩 同仓其他资产
 
-- **Hub 页**：`YYC-CUBE-HUB.html`（立方枢纽）· `YYC3-MODELS-HUB.html`（模型枢纽）· `YYC3-NVIDIA-NIM-HUB.html`（NIM）· `DGX-SPARK-HUB-OFFLINE.html`（DGX Spark 离线控制台）
+- **Hub 页**：`YYC3-APP-HUB.html`（项目全景 · 122 项目卡片 · 线上域名直达，入口 `index.html` → **hub.yyc3.vip**）· `YYC-CUBE-HUB.html`（立方枢纽）· `YYC3-MODELS-HUB.html`（模型枢纽）· `YYC3-NVIDIA-NIM-HUB.html`（NIM）· `DGX-SPARK-HUB-OFFLINE.html`（DGX Spark 离线控制台）
 - **文档集**：`yyc3-intelli-commerce-docs` · `yyc3-content-marketing-docs` · `yyc3-knowledge-hub-docs`
 - **配置**：`yyc3-cn-assistant.json` · `SYNC-MANIFEST-*.md`（yyc3-77 → yyc3-22 同步史）
 
