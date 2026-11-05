@@ -816,6 +816,115 @@
         font-size: 11px;
         padding: 3px 10px;
       }
+      /* ═══ 项目排行 TOP 20 ═══ */
+      .btn-rank {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(139, 92, 246, 0.4);
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(139, 92, 246, 0.08));
+        color: #a78bfa;
+        font-weight: 700;
+        font-size: 12px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .btn-rank:hover {
+        background: rgba(139, 92, 246, 0.28);
+      }
+      .rank-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        margin-bottom: 8px;
+        background: var(--surface);
+      }
+      .rank-row:hover {
+        border-color: rgba(139, 92, 246, 0.45);
+      }
+      .rank-medal {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 800;
+        background: var(--border);
+        color: var(--text2);
+        flex-shrink: 0;
+      }
+      .rank-main {
+        flex: 1;
+        min-width: 0;
+      }
+      .rank-name {
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .rank-name:hover {
+        color: #a78bfa;
+      }
+      .rank-meta {
+        font-size: 10px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+      .rank-channels {
+        margin-top: 5px;
+      }
+      .rank-score-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .rank-bar {
+        width: 84px;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--border);
+        overflow: hidden;
+      }
+      .rank-bar i {
+        display: block;
+        height: 100%;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #8b5cf6, #22c55e);
+      }
+      .rank-score {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text);
+        width: 30px;
+        text-align: right;
+      }
+      .tier-badge {
+        font-size: 9px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-weight: 800;
+      }
+      .tier-S {
+        background: rgba(34, 197, 94, 0.15);
+        color: #22c55e;
+      }
+      .tier-A {
+        background: rgba(139, 92, 246, 0.15);
+        color: #a78bfa;
+      }
+      .tier-B {
+        background: rgba(56, 189, 248, 0.15);
+        color: #38bdf8;
+      }
       .gc-check {
         position: absolute;
         top: 14px;
@@ -2605,6 +2714,9 @@
             <span id="clockDisplay">--:--:--</span>
           </div>
           <div class="topbar-actions">
+            <button class="btn-rank" onclick="openRanking()" title="价值评分 TOP 20 项目排行（五维加权 · 2026-11-05 复审）">
+              🏆 项目排行
+            </button>
             <button class="btn-share" onclick="sharePage()" data-i18n-title="share" title="分享当前页面">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="18" cy="5" r="3" />
@@ -7378,7 +7490,7 @@
       function repoOf(g) {
         return REPO_PACKAGES[g.titleEn] || g.titleEn;
       }
-      function channelLinksHtml(g) {
+      function channelLinksHtml(g, noWrapper) {
         const d = siteDomainOf(g);
         const npm = REPO_NPM[g.titleEn];
         const pkgUrl = d ? 'https://github.com/YYC-Cube/' + repoOf(g) + '/packages' : null;
@@ -7392,7 +7504,8 @@
         const npmBadge = npm
           ? `<span class="gc-ch" role="link" tabindex="0" onclick="event.stopPropagation();window.open('https://www.npmjs.com/package/${encodeURIComponent(npm)}','_blank','noopener')" title="${escHtml(npm)}">③ npm</span>`
           : `<span class="gc-ch none" title="未发布到 npm">③ npm · 未发布</span>`;
-        return `<div class="gc-channels">${site}${pkg}${npmBadge}</div>`;
+        const badges = `${site}${pkg}${npmBadge}`;
+        return noWrapper ? badges : `<div class="gc-channels">${badges}</div>`;
       }
       function siteLinkHtml(g) {
         const d = siteDomainOf(g);
@@ -7436,6 +7549,17 @@
           <button class="modal-close" onclick="closePreviewModal()">✕</button>
         </div>
         <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- ═══ 项目排行 TOP 20 Modal ═══ -->
+    <div class="modal-overlay" id="rankModal" onclick="if (event.target === this) closeRanking();">
+      <div class="modal-box">
+        <div class="modal-header">
+          <div class="modal-title" id="rankTitle">🏆 项目排行 · TOP 20</div>
+          <button class="modal-close" onclick="closeRanking()">✕</button>
+        </div>
+        <div class="modal-body" id="rankBody"></div>
       </div>
     </div>
     <script>
@@ -8434,6 +8558,78 @@
       }
       function closePreviewModal() {
         document.getElementById('previewModal').classList.remove('show');
+      }
+
+      /* ═══ 项目排行 TOP 20（五维加权评分 · 2026-11-05 复审实测） ═══ */
+      const RESCAN_20261105 = {
+        'YYC3-Catering-Platform': { c: 71, d: '2026-10-29', f: 1828 },
+        'YYC3-Nexus-Portal': { c: 30, d: '2026-10-19', f: 178 },
+        'YYC3-Financial-Dashboard': { c: 90, d: '2026-10-30', f: 333 },
+        'YYC3-UI-Design-System': { c: 127, d: '2026-10-29', f: 1059 },
+        'YYC3-Learning-Platform': { c: 147, d: '2026-10-30', f: 1201 },
+        'YYC3-Smart-City-Platform': { c: 323, d: '2026-10-29', f: 686 },
+        'YYC3-Brain-Compute-System': { c: 48, d: '2026-10-30', f: 303 },
+        'YYC3-Administration': { c: 198, d: '2026-11-04', f: 512 },
+        'YYC3-Management': { c: 91, d: '2026-09-26', f: 873 },
+        'YYC3-AI-Growth-Companion': { c: 64, d: '2026-10-29', f: 6790 },
+        'YYC3-Medical': { c: 116, d: '2026-10-04', f: 993 },
+        'YYC3-Financial-Quantitative-Trading-System': { c: 78, d: '2026-10-19', f: 433 },
+        'YYC3-Family-PAI-Cube': { c: 135, d: '2026-10-30', f: 46902 },
+        'YYC3-PortAISys': { c: 96, d: '2026-10-15', f: 968 },
+        'YYC3-DataNexus': { c: 72, d: '2026-10-29', f: 572 },
+        'YYC3-NemoClaw': { c: 2020, d: '2026-07-06', f: 2015 },
+        'YYC3-QZ-Merchant-Management-System': { c: 158, d: '2026-10-29', f: 1536 },
+        'YYC3-NAS-ECS': { c: 62, d: '2026-09-27', f: 1128 },
+        'YYC3-Enterprise-Management-System': { c: 9, d: '2026-10-05', f: 1125 },
+        'YYC3-AI-Family': { c: 73, d: '2026-09-26', f: 740 },
+      };
+      function rankScoreOf(g) {
+        const m = ((g.steps && g.steps[4] && g.steps[4].content) || '').match(/(\d+)\/100/);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+      function rankList() {
+        return GUIDES.map((g) => {
+          const ov = (g.overview || []).find((o) => o[0] === '排名');
+          const rankStr = ov ? ov[1] : '';
+          const m = rankStr.match(/#(\d+)/);
+          return {
+            g,
+            score: rankScoreOf(g),
+            rankNum: m ? parseInt(m[1], 10) : 999,
+            tier: rankStr.split(' ')[1] || '',
+          };
+        })
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score || a.rankNum - b.rankNum)
+          .slice(0, 20);
+      }
+      function openRanking() {
+        const list = rankList();
+        const medals = ['🥇', '🥈', '🥉'];
+        document.getElementById('rankBody').innerHTML = list
+          .map((x, i) => {
+            const scan = RESCAN_20261105[x.g.titleEn];
+            const scanMeta = scan ? ` · ${scan.f} 文件 · ${scan.c} 提交 · 最近推送 ${scan.d}` : '';
+            const tier = x.tier ? `<span class="tier-badge tier-${escHtml(x.tier)}">${escHtml(x.tier)}</span>` : '';
+            const medal = medals[i] || `<span style="font-size:12px;color:var(--text3);font-weight:700">${i + 1}</span>`;
+            return `<div class="rank-row">
+          <div class="rank-medal">${medal}</div>
+          <div class="rank-main">
+            <div class="rank-name" onclick="closeRanking();showGuide('${x.g.id}')">${escHtml(guideTitle(x.g))} ${tier}</div>
+            <div class="rank-meta">#${x.rankNum} · 五维加权 ${x.score}/100${scanMeta}</div>
+            <div class="gc-channels rank-channels">${channelLinksHtml(x.g, true)}</div>
+          </div>
+          <div class="rank-score-wrap">
+            <div class="rank-bar"><i style="width:${x.score}%"></i></div>
+            <div class="rank-score">${x.score}</div>
+          </div>
+        </div>`;
+          })
+          .join('');
+        document.getElementById('rankModal').classList.add('show');
+      }
+      function closeRanking() {
+        document.getElementById('rankModal').classList.remove('show');
       }
 
       /* ═══ Progress Export/Reset ═══ */
