@@ -23,6 +23,13 @@ overrides:
   undici@>=7.0.0 <7.24.0: '>=7.24.0'
   undici@>=7.17.0 <7.24.0: '>=7.24.0'
   yaml@>=1.0.0 <1.10.3: '>=1.10.3'
+  # ↓ 原 package.json pnpm 字段 6 条（2026-11-07 迁移并入，保持有效覆盖集 = 原并集）
+  lodash: '^4.18.0'
+  lodash-es: '^4.18.0'
+  tmp: '^0.2.4'
+  '@tootallnate/once': '^3.0.1'
+  brace-expansion: '^2.0.2'
+  tar: '^7.5.11'
 
 onlyBuiltDependencies:
   - electron
