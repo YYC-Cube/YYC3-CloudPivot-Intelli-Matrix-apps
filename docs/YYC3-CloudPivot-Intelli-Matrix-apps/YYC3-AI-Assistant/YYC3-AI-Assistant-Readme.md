@@ -1,7 +1,7 @@
 ---
-file: YYC3-Ai-Assistant-Readme.md
-title: YYC³ Ai-Assistant 深度技术分析拆分架构 Readme
-description: YYC³ Ai-Assistant AI 助手应用 — 对话/RAG/提示词库/模型供应商管理的深度技术分析与拆分架构
+file: YYC3-AI-Assistant-Readme.md
+title: YYC³ AI-Assistant 深度技术分析拆分架构 Readme
+description: YYC³ AI-Assistant AI 助手应用 — 对话/RAG/提示词库/模型供应商管理的深度技术分析与拆分架构
 author: YYC³ Team <admin@0379.email>
 version: v2.0.0
 created: 2026-11-06

@@ -55,7 +55,7 @@ complexity: intermediate
 | yyc3-dev | [YYC3-dev-Readme.md](./YYC3-dev/YYC3-dev-Readme.md) | 3223 / 3623 | 开发工具（YYC³ IDE） | 完整应用 · ✅ 包名已对齐 yyc3-dev（2026-11-07） |
 | yyc3-admin | [YYC3-Admin-Readme.md](./YYC3-Admin/YYC3-Admin-Readme.md) | 3224 / 3624 | 系统管理 | 完整应用 · 承担 system-management 规划位 |
 | yyc3-music | [YYC3-Music-Readme.md](./YYC3-Music/YYC3-Music-Readme.md) | 3225 / 3625 | 音乐子域（Subsonic 兼容层） | 完整应用 · ⚠ 与 ai-family 复制同源待收敛 |
-| yyc3-ai-assistant | [YYC3-Ai-Assistant-Readme.md](./YYC3-Ai-Assistant/YYC3-Ai-Assistant-Readme.md) | 3226 / 3626 | AI 对话/RAG/提示词库 | 完整应用 · 家族最小 |
+| yyc3-ai-assistant | [YYC3-AI-Assistant-Readme.md](./YYC3-AI-Assistant/YYC3-AI-Assistant-Readme.md) | 3226 / 3626 | AI 对话/RAG/提示词库 | 完整应用 · 家族最小 |
 | yyc3-gateway | [YYC3-Gateway-Readme.md](./YYC3-Gateway/YYC3-Gateway-Readme.md) | 3227 / 3627 | AI 网关治理（0379-World） | 完整应用 · ⚠ shared 已漂移 · 后端在仓库外 |
 | yyc3-digital-human | [YYC3-Digital-Human-Readme.md](./YYC3-Digital-Human/YYC3-Digital-Human-Readme.md) | 3228 / 3628 | 数字人生成管线 | 完整应用 · ⚠ business 副本污染待剥离 |
 | yyc3-comic-drama | [YYC3-Comic-Drama-Readme.md](./YYC3-Comic-Drama/YYC3-Comic-Drama-Readme.md) | 3229 / 3629 | 漫剧六阶段管线 | 薄骨架应用 · plist 规范范本 |
@@ -66,7 +66,7 @@ complexity: intermediate
 
 | 规划位 | Readme | 结论速记 |
 | -------- | -------- | ---------- |
-| yyc3-ai-intelligence | [YYC3-Ai-Intelligence-Readme.md](./YYC3-Ai-Intelligence/YYC3-Ai-Intelligence-Readme.md) | 业务由 gateway/ai-assistant/digital-human 三巨头分担；占位 + 回抽清单 |
+| yyc3-ai-intelligence | [YYC3-AI-Intelligence-Readme.md](./YYC3-AI-Intelligence/YYC3-AI-Intelligence-Readme.md) | 业务由 gateway/ai-assistant/digital-human 三巨头分担；占位 + 回抽清单 |
 | yyc3-system-management | [YYC3-System-Management-Readme.md](./YYC3-System-Management/YYC3-System-Management-Readme.md) | 已由 yyc3-admin 完整承担；除名候选 |
 | yyc3-communication | [YYC3-Communication-Readme.md](./YYC3-Communication/YYC3-Communication-Readme.md) | 启动成本最低（CommStationPanel 自包含）；workspace 化后首个新应用试点候选 |
 | yyc3-ui | [YYC3-UI-Readme.md](./YYC3-UI/YYC3-UI-Readme.md) | 唯一非应用型规划位；落地形态 = packages/@yyc3/ui（P3 阶段） |

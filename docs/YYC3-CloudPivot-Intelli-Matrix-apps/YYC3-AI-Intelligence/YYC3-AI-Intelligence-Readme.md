@@ -1,7 +1,7 @@
 ---
-file: YYC3-Ai-Intelligence-Readme.md
-title: YYC³ Ai-Intelligence 规划位深度分析 Readme
-description: YYC³ Ai-Intelligence（AI 智能中枢）规划位 — 现状去向、目标定位、启动条件与回抽清单（apps/ 未落地）
+file: YYC3-AI-Intelligence-Readme.md
+title: YYC³ AI-Intelligence 规划位深度分析 Readme
+description: YYC³ AI-Intelligence（AI 智能中枢）规划位 — 现状去向、目标定位、启动条件与回抽清单（apps/ 未落地）
 author: YYC³ Team <admin@0379.email>
 version: v1.0.0
 created: 2026-11-07

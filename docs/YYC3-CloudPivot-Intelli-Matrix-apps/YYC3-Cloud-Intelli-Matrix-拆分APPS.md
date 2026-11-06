@@ -3,7 +3,7 @@ file: YYC3-Cloud-Intelli-Matrix-拆分APPS.md
 title: YYC³ Cloud Intelli-Matrix 拆分 APPS 应用清单
 description: YYC³ Cloud Intelli-Matrix 由单体源项目拆分为独立应用的完整名单、落地状态、端口规划与源模块承接关系
 author: YYC³ Team <admin@0379.email>
-version: v2.0.0
+version: v2.2.0
 created: 2026-11-06
 updated: 2026-11-07
 status: active
@@ -71,8 +71,8 @@ complexity: intermediate
 | # | 应用位 | 指南子文件夹 | Readme | 性质 |
 | ---- | -------- | -------------- | -------- | ------ |
 | 1 | yyc3-admin | `YYC3-Admin/` | YYC3-Admin-Readme.md | 已落地 |
-| 2 | yyc3-ai-assistant | `YYC3-Ai-Assistant/` | YYC3-Ai-Assistant-Readme.md | 已落地 |
-| 3 | yyc3-ai-intelligence | `YYC3-Ai-Intelligence/` | YYC3-Ai-Intelligence-Readme.md | 规划位占位分析（2026-11-07 补建） |
+| 2 | yyc3-ai-assistant | `YYC3-AI-Assistant/` | YYC3-AI-Assistant-Readme.md | 已落地 |
+| 3 | yyc3-ai-intelligence | `YYC3-AI-Intelligence/` | YYC3-AI-Intelligence-Readme.md | 规划位占位分析（2026-11-07 补建） |
 | 4 | yyc3-ai-family | `YYC3-AI-Family/` | YYC3-AI-Family-Readme.md | 已落地（另含两份 AI Family 专项指导文档） |
 | 5 | yyc3-comic-drama | `YYC3-Comic-Drama/` | YYC3-Comic-Drama-Readme.md | 已落地 |
 | 6 | yyc3-dev | `YYC3-dev/` | YYC3-dev-Readme.md | 已落地 |
@@ -93,6 +93,7 @@ complexity: intermediate
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
+| v2.2.0 | 2026-11-07 | P3 卫生批次：指南目录与 Readme 文件名大小写统一（YYC3-Ai-* → YYC3-AI-*，2 目录 + 2 文件 + 6 处引用；git 识别为 rename 零内容变更）· 修正 front matter 版本号与变更历史不同步缺陷（v2.0.0 → 本版） | YYC³ Team |
 | v2.1.1 | 2026-11-07 | 自查整改：源码参考截图数校准 69→74（实测） | YYC³ Team |
 | v2.1.0 | 2026-11-07 | 第四节升级为「14 位 ↔ 指南子文件夹 ↔ Readme」全量对照（4 个规划位文件夹补建后 14/14 覆盖）· 补充非应用位目录与全局文件说明 | YYC³ Team |
 | v2.0.0 | 2026-11-07 | 修正 H1 拼写（Martrix→Intelli-Matrix）· 保留全部 14 应用位并标注落地状态 · 补充端口规划与源模块承接关系 · 对齐标头标尾规范 | YYC³ Team |
