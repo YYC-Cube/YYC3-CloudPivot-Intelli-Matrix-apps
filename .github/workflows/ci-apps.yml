@@ -1,0 +1,77 @@
+name: CI Apps
+
+# YYC³ 十应用家族 PR 门禁（P1-2 · 2026-11-07）
+# 触发：PR 触及 apps/** 或本文件；每应用一 job：install → tsc 全量 → vitest 全量（build 抽检 2 应用）
+# 类型债档位：admin(332)/ops(366)/digital-human(72) 为存量债（P1-4 已登记），
+# 三应用 tsc 步骤 continue-on-error（红叉在日志可见但不阻塞 PR）；清零后把 matrix include 的 tsc_strict 改回 true。
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/**"
+      - ".github/workflows/ci-apps.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-apps-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: yyc3-${{ matrix.app }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [admin, ai-assistant, ai-family, comic-drama, dev, digital-human, gateway, monitor, music, ops]
+        include:
+          - app: admin
+            tsc_strict: false
+          - app: ops
+            tsc_strict: false
+          - app: digital-human
+            tsc_strict: false
+          - app: gateway
+            build_sample: true
+          - app: ai-assistant
+            build_sample: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+        working-directory: apps/yyc3-${{ matrix.app }}
+
+      - name: Type check (tsc --noEmit 全量 src)
+        id: tsc
+        continue-on-error: ${{ matrix.tsc_strict == false }}
+        run: pnpm exec tsc --noEmit
+        working-directory: apps/yyc3-${{ matrix.app }}
+
+      - name: Type debt marker
+        if: always() && matrix.tsc_strict == false
+        run: |
+          echo "::warning::yyc3-${{ matrix.app }} 存量类型债（P1-4 登记：admin 332 / ops 366 / digital-human 72 错）——tsc 非阻塞档，清零后请把 tsc_strict 改回 true"
+
+      - name: Unit tests (vitest run)
+        run: pnpm run test:ci
+        working-directory: apps/yyc3-${{ matrix.app }}
+
+      - name: Build sample
+        if: matrix.build_sample == true
+        run: pnpm run build
+        working-directory: apps/yyc3-${{ matrix.app }}
