@@ -43,6 +43,7 @@ complexity: intermediate
 | 4 | [YYC3-AI-Family-Agent模块拆分指导.md](./YYC3-AI-Family/YYC3-AI-Family-Agent模块拆分指导.md) | 模块级 | AI Family 36 文件全量映射、时钟布局抽离（AIFamilyPage → AgentClockLayout）、8 成员/18 子页实测 |
 | 5 | [YYC3-AI-Family-Agent时钟布局项目脚手架模板-工程化复用方案.md](./YYC3-AI-Family/YYC3-AI-Family-Agent时钟布局项目脚手架模板-工程化复用方案.md) | 模板级 | 脚手架工程化配置（实测版本）、VITE_YYC3_* 环境体系、新项目创建八步流程 |
 | 6 | [YYC3-Cloud-Intelli-Matrix-Packages共享包复用体系指导.md](./YYC3-Cloud-Intelli-Matrix-Packages共享包复用体系指导.md) | 包体系 | packages 共享层必要性（复制漂移实证）、@yyc3/* 九包分层、八工程坑位、P0–P5 实施路线 |
+| 7 | [YYC3-Cloud-Intelli-Matrix-P0重复盘点与漂移证据报告.md](./YYC3-Cloud-Intelli-Matrix-P0重复盘点与漂移证据报告.md) | 路线证据 | Packages P0 交付（2026-11-07）：全仓 md5 盘点（704 组/3347 冗余副本）、gateway shared 漂移证据、三项所有者裁决、Q4/Q6/Q8 处置与 P1-P3 影响分析 |
 
 ## 三、十应用深度技术分析 Readme
 

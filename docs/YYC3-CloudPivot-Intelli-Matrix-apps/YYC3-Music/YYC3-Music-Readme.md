@@ -3,7 +3,7 @@ file: YYC3-Music-Readme.md
 title: YYC³ Music 深度技术分析拆分架构 Readme
 description: YYC³ Music 音乐空间应用 — 情感音乐/黑胶播放器/歌词生成/Subsonic 兼容层的深度技术分析与拆分架构
 author: YYC³ Team <admin@0379.email>
-version: v2.0.0
+version: v2.1.0
 created: 2026-11-06
 updated: 2026-11-07
 status: active
@@ -85,6 +85,7 @@ yyc3-music/src/app/modules/
 | 2 | 冗余副本 | ⏳ business/dev(IDE)/ops 三类无关副本待移除（冗余比全家族次高） |
 | 3 | 与 ai-family 复制同源 | ⏳ 音乐核心组件待共享包化（与家族主应用协同收敛） |
 | 4 | Subsonic 服务 | ✅ E2 已落地；plist 待统一命名 |
+| 5 | packages 化试点 | ★ **所有者裁决（2026-11-07）**：本应用为**完整 packages 化试点应用候选**（P0 报告 §三）——P2/P3 落地后作为首个迁移单元（同 PR 删复制目录 + 改 import + 过测试）；Q4（无 useClock）随包化消解 |
 
 ## 八、验收对照
 
@@ -97,6 +98,7 @@ yyc3-music/src/app/modules/
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
+| v2.1.0 | 2026-11-07 | Q4 裁决登记：完整 packages 化试点应用候选（P0 报告 §三），useClock 之缺随包化消解 | YYC³ Team |
 | v2.0.0 | 2026-11-07 | 升级为完整 Readme：音乐资产分析、Subsonic 层、复制同源收敛策略 | YYC³ Team |
 | v1.0.0 | 2026-11-06 | 初版占位 | YYC³ Team |
 
