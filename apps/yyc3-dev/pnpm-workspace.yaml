@@ -30,3 +30,8 @@ overrides:
   '@tootallnate/once': '^3.0.1'
   brace-expansion: '^2.0.2'
   tar: '^7.5.11'
+
+onlyBuiltDependencies:
+  - electron
+  - electron-winstaller
+  - esbuild
