@@ -4,7 +4,7 @@
  * @author: YanYuCloudCube Team
  * @version: v1.0.0
  * @created: 2026-10-07
- * @updated: 2026-10-07
+ * @updated: 2026-11-07
  * @status: active
  * @tags: [test], [rbac], [component], [ops]
  * @trace_id: YYC3-ops-rbac-import-20261007-002
@@ -16,6 +16,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import * as React from "react";
 import { RbacPolicyPage } from "../modules/admin/RbacPolicyPage";
 import { useRbacSlice } from "../store/slices/rbac-slice";
+import { createDefaultPolicy } from "../lib/rbac/schema";
 import { canAccessRoute } from "../lib/rbac/engine";
 
 vi.mock("sonner", () => ({
@@ -30,7 +31,8 @@ const S = () => useRbacSlice.getState();
 
 describe("RbacPolicyPage 组件", () => {
   beforeEach(() => {
-    S().resetPolicy("test");
+    // 重置为默认策略：setState 不经 withChange 盖章 updatedAt（resetPolicy 会盖章致时间敏感断言必失败，对照 ai-assistant 同名测试）
+    useRbacSlice.setState({ policy: createDefaultPolicy(), history: [] });
   });
 
   afterEach(() => {
