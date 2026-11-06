@@ -1,9 +1,8 @@
 name: CI Apps
 
-# YYC³ 十应用家族 PR 门禁（P1-2 · 2026-11-07）
+# YYC³ 十应用家族 PR 门禁（P1-2 · 2026-11-07；类型债档位于 2026-11-07 存量债清零后收紧为全严格）
 # 触发：PR 触及 apps/** 或本文件；每应用一 job：install → tsc 全量 → vitest 全量（build 抽检 2 应用）
-# 类型债档位：admin(332)/ops(366)/digital-human(72) 为存量债（P1-4 已登记），
-# 三应用 tsc 步骤 continue-on-error（红叉在日志可见但不阻塞 PR）；清零后把 matrix include 的 tsc_strict 改回 true。
+# 十应用 tsc --noEmit 全部 0 错误（P1-4 全闭环），tsc 步骤为硬门禁。
 
 on:
   pull_request:
@@ -30,12 +29,6 @@ jobs:
       matrix:
         app: [admin, ai-assistant, ai-family, comic-drama, dev, digital-human, gateway, monitor, music, ops]
         include:
-          - app: admin
-            tsc_strict: false
-          - app: ops
-            tsc_strict: false
-          - app: digital-human
-            tsc_strict: false
           - app: gateway
             build_sample: true
           - app: ai-assistant
