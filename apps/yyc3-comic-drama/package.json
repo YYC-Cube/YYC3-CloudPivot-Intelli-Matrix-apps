@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p electron/tsconfig.json && vite build",
+    "build": "tsc --noEmit && tsc -p electron/tsconfig.json && vite build",
     "build:electron": "tsc -p electron/tsconfig.json && vite build && electron-builder",
     "build:mac": "tsc -p electron/tsconfig.json && vite build && electron-builder --mac",
     "build:win": "tsc -p electron/tsconfig.json && vite build && electron-builder --win",
