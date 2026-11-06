@@ -5,12 +5,16 @@ set -euo pipefail
 ### 用法: bash setup-yyc3-launchd.sh [--no-build]
 ###   默认先构建十应用——server.mjs 托管各 app 的 dist/，克隆不含 dist，必须先 build
 ### 环境变量可覆盖:
-###   YYC3_APPS_ROOT  应用根目录（默认 $HOME/YYC3-APPS/YYC3/apps）
-###   YYC3_LOG_ROOT   日志根目录（默认 $HOME/YYC3-APPS/YYC3/logs）
+###   YYC3_APPS_ROOT  应用根目录（默认 <仓库根>/apps，自动探测见下）
+###   YYC3_LOG_ROOT   日志根目录（默认 <仓库根>/logs，已 gitignore）
 ###   YYC3_NODE_BIN   node 绝对路径（默认自动探测；launchd 要求绝对路径）
 
-APPS_ROOT="${YYC3_APPS_ROOT:-$HOME/YYC3-APPS/YYC3/apps}"
-LOG_ROOT="${YYC3_LOG_ROOT:-$HOME/YYC3-APPS/YYC3/logs}"
+# 仓库根自动探测（P1-3 · 2026-11-07）：优先 git rev-parse，脚本被拷出仓库时退回路径推算
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || true)"
+REPO_ROOT="${REPO_ROOT:-$SCRIPT_DIR/../..}"
+APPS_ROOT="${YYC3_APPS_ROOT:-$REPO_ROOT/apps}"
+LOG_ROOT="${YYC3_LOG_ROOT:-$REPO_ROOT/logs}"
 NODE_BIN="${YYC3_NODE_BIN:-$(command -v node || true)}"
 NODE_BIN="${NODE_BIN:-/opt/homebrew/bin/node}"
 LA="$HOME/Library/LaunchAgents"
