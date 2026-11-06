@@ -3,7 +3,7 @@ file: YYC3-Digital-Human-Readme.md
 title: YYC³ Digital-Human 深度技术分析拆分架构 Readme
 description: YYC³ Digital-Human MiniMax-H3 数字人工作台 — 生成管线/口型同步/批量生产的深度技术分析与拆分架构
 author: YYC³ Team <admin@0379.email>
-version: v2.0.0
+version: v2.1.0
 created: 2026-11-06
 updated: 2026-11-07
 status: active
@@ -46,7 +46,9 @@ yyc3-digital-human/src/app/modules/
 │                  #   BatchExplorer · SeedVault · DeliverableVault）
 ├── business/       # ⚠ 复制副本：HotelDashboard(885行) + CommStationPanel(249行)（与 yyc3-music 逐字节相同）
 ├── ops/            # ⚠ 完整运维 19 组件副本
-├── ai/ · ai-family/ · admin/ · dev/ · shared/   # ⚠ 模板/域副本
+├── ai/ · admin/ · dev/ · shared/   # ⚠ 模板/域副本（待收敛）
+├── ai-family/     # ✅ 已精简为 21 文件活闭包（store slices/shared/data-accessor/types，
+│                  #   2026-11-07 删除 43 文件死子簇 db6b7ba，其余 43 文件为无引用模板残留）
 └── lib/manifest-bridge.ts   # ★ 独有
 ```
 
@@ -77,7 +79,7 @@ yyc3-digital-human/src/app/modules/
 | ---- | ------ | ----------- |
 | 1 | 业务完整性 | ✅ 数字人管线 8 页自洽可运行 |
 | 2 | business 副本剥离 | ⏳ HotelDashboard + CommStationPanel + subsonic-library.mjs 均为 music 残留，待移除（总纲阶段 4 收敛清单） |
-| 3 | 8 模块冗余 | ⏳ ops/ai-family/admin/dev/shared 全套副本待收敛为包引用 |
+| 3 | 8 模块冗余 | 🟡 ai-family 已按活闭包精简（21 文件，db6b7ba）；ops/admin/dev/shared 副本仍待收敛 |
 | 4 | plist 规范 | ✅ 成对独立 plist 符合规范（但内嵌路径含旧机器路径待参数化） |
 
 ## 八、验收对照
@@ -90,7 +92,8 @@ yyc3-digital-human/src/app/modules/
 ## 变更历史
 
 | 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| ---- | ---- | ---- | ---- |
+| v2.1.0 | 2026-11-07 | ai-family 活闭包精简同步（db6b7ba：删 43 文件死子簇，保留 store/shared/data-accessor/types 21 文件） | YYC³ Team |
 | v2.0.0 | 2026-11-07 | 升级为完整 Readme：生成管线资产分析、business 副本污染定位与收敛方案 | YYC³ Team |
 | v1.0.0 | 2026-11-06 | 初版占位 | YYC³ Team |
 

@@ -3,7 +3,7 @@ file: YYC3-Gateway-Readme.md
 title: YYC³ Gateway 深度技术分析拆分架构 Readme
 description: YYC³ Gateway 0379-World AI 网关控制台 — 模型注册/流量/灰度/Playground/MCP 市场的深度技术分析与拆分架构
 author: YYC³ Team <admin@0379.email>
-version: v2.0.0
+version: v2.1.0
 created: 2026-11-06
 updated: 2026-11-07
 status: active
@@ -47,7 +47,7 @@ yyc3-gateway/src/app/modules/
 ├── aiconsole/     # SDKChatPanel · ModelProviderPanel · PatternAnalyzer ·
 │                 #   ActionRecommender · AISuggestionPanel · AIDiagnostics + 自带 tc-zh 词典
 ├── monitor/       # PrometheusPage
-├── ai-family/     # ⚠ 完整副本（模板继承）
+├── ai-family/     # ✅ 已删除（2026-11-07：路由不可达模板死副本 49 文件/696K，commit f4dcdef）
 ├── admin/ · shared/
 └── lib/           # ★ 独有：gateway-api · registry-api · canary-api · gateway-admin ·
                   #   provider-registry · prometheus-adapter · model-assets ·
@@ -98,7 +98,8 @@ yyc3-gateway/src/app/modules/
 ## 变更历史
 
 | 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| ---- | ---- | ---- | ---- |
+| v2.1.0 | 2026-11-07 | ai-family 死副本删除同步（f4dcdef：49 文件/696K 路由不可达，零外部引用实证） | YYC³ Team |
 | v2.0.0 | 2026-11-07 | 升级为完整 Readme：网关治理资产分析、shared 漂移实证、后端依赖澄清 | YYC³ Team |
 | v1.0.0 | 2026-11-06 | 初版占位 | YYC³ Team |
 

@@ -3,7 +3,7 @@ file: YYC3-Monitor-Readme.md
 title: YYC³ Monitor 深度技术分析拆分架构 Readme
 description: YYC³ Monitor 监控中心应用 — 数据监控/巡查/告警规则/一键跟进/协同管理的深度技术分析与拆分架构
 author: YYC³ Team <admin@0379.email>
-version: v2.0.0
+version: v2.1.0
 created: 2026-11-06
 updated: 2026-11-07
 status: active
@@ -28,13 +28,13 @@ complexity: intermediate
 
 `apps/yyc3-monitor` 承接源项目「监控中心」一级导航全域：数据监控（首页）、巡查管理（巡查模式/调度/历史/报告）、告警规则、一键跟进闭环、协同管理、连接监控、Prometheus。是「监控 → 告警 → 跟进」运维监控闭环的权威实现。
 
-> ⚠ 命名勘误：本应用 package.json name 为 `yyc3-cloudpivot-intelli-matrix`（沿用了单体源项目名，未改名）——总纲阶段 0 纠偏项。
+> ✅ 命名已纠偏：package.json name 原沿用单体名 `yyc3-cloudpivot-intelli-matrix`，已于 2026-11-07 对齐为 `yyc3-monitor`（总纲阶段 0 纠偏闭环）。
 
 ## 二、工程事实
 
 | 维度 | 事实 |
 | ------ | ------ |
-| 包名 / 端口 | name `yyc3-cloudpivot-intelli-matrix`（待改 `yyc3-monitor`）· dev **3221** / 生产 **3621** |
+| 包名 / 端口 | name `yyc3-monitor`（2026-11-07 纠偏，原沿用单体名）· dev **3221** / 生产 **3621** |
 | 规模 | src 510 文件（172 tsx + 338 ts） |
 | 路由 | `/` · patrol · alerts · follow-up · follow-up-manager · ai · sdk-chat · connection-monitor · prometheus + settings/users/rbac/theme/performance |
 | 独有库 | `lib/prometheus-adapter.ts` · `lib/alerting-manager.ts` |
@@ -81,7 +81,7 @@ yyc3-monitor/src/app/modules/
 | # | 事项 | 状态/处理 |
 | ---- | ------ | ----------- |
 | 1 | 业务完整性 | ✅ 监控闭环 24 文件自洽（巡查/告警/跟进全链路） |
-| 2 | 包名纠偏 | ⏳ name 待改 `yyc3-monitor`（阶段 0，优先级最高——当前与单体同名易混淆） |
+| 2 | 包名纠偏 | ✅ name 已改 `yyc3-monitor`（2026-11-07，commit d75b375；测试 199/3714 全绿） |
 | 3 | 跨域类型共享 | ⏳ followup/service-loop 类型与 ops 双头维护，待上浮 |
 | 4 | admin/shared 副本 | ⏳ 待 workspace 收敛 |
 
@@ -97,6 +97,7 @@ yyc3-monitor/src/app/modules/
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
+| v2.1.0 | 2026-11-07 | 包名纠偏闭环同步（原沿用单体名 → yyc3-monitor，d75b375） | YYC³ Team |
 | v2.0.0 | 2026-11-07 | 升级为完整 Readme：监控闭环资产分析、包名勘误、跨域类型共享问题 | YYC³ Team |
 | v1.0.0 | 2026-11-06 | 初版占位 | YYC³ Team |
 

@@ -3,7 +3,7 @@ file: YYC3-dev-Readme.md
 title: YYC³ dev 深度技术分析拆分架构 Readme
 description: YYC³ dev（YYC³ IDE）开发工具应用 — 内嵌 IDE/终端/架构审计/Agent CLI 的深度技术分析与拆分架构
 author: YYC³ Team <admin@0379.email>
-version: v2.0.0
+version: v2.1.0
 created: 2026-11-06
 updated: 2026-11-07
 status: active
@@ -28,13 +28,13 @@ complexity: advanced
 
 `apps/yyc3-dev`（YYC³ IDE）承接源项目「开发工具」一级导航全域：内嵌 IDE、集成终端、架构审计、重构分析、设计系统、开发指南。它还独有 **Node CLI**（`cli/yyc-ide.ts`，headless 执行 agent/memory/sandbox 三命令），是家族中「前端应用 + CLI 工具」双形态的特例。
 
-> ⚠ 命名勘误：本应用 package.json name 为 `yyc3-ide`，与目录名 `yyc3-dev` 不一致（总纲阶段 0 纠偏项：包名必须等于目录名）。
+> ✅ 命名已纠偏：package.json name 原为 `yyc3-ide`，已于 2026-11-07 对齐为 `yyc3-dev`（总纲阶段 0 纠偏闭环）。
 
 ## 二、工程事实
 
 | 维度 | 事实 |
 | ------ | ------ |
-| 包名 / 端口 | name `yyc3-ide`（待改 `yyc3-dev`）· dev **3223** / 生产 **3623** |
+| 包名 / 端口 | name `yyc3-dev`（2026-11-07 纠偏，原 `yyc3-ide`）· dev **3223** / 生产 **3623** |
 | 规模 | src 559 文件（191 tsx + 368 ts）· `modules/dev` 核心 **3,770 行** |
 | 路由 | `/` · ide · terminal · theme · design-system · dev-guide · architecture · refactoring · agent · settings · users · config-center · variables · rbac |
 | 独有能力 | `lib/sandbox/wasm-probe.ts`（WASM 沙箱探测）· `lib/ide-memory.ts` · Agent CLI（ide:agent / ide:memory / ide:sandbox 脚本） |
@@ -88,7 +88,7 @@ yyc3-dev/src/app/modules/
 | # | 事项 | 状态/处理 |
 | ---- | ------ | ----------- |
 | 1 | 业务完整性 | ✅ 开发工具域最完整实现（IDE + 审计 + 设计系统 + CLI） |
-| 2 | 包名纠偏 | ⏳ name `yyc3-ide` → `yyc3-dev`（阶段 0） |
+| 2 | 包名纠偏 | ✅ name 已改 `yyc3-dev`（2026-11-07，commit d75b375；测试 214/4053 全绿） |
 | 3 | admin/shared 副本 | ⏳ 待 workspace 化收敛 |
 | 4 | WASM 沙箱 | ✅ E4 已落地（wasm-probe），保持模块内自治 |
 
@@ -103,6 +103,7 @@ yyc3-dev/src/app/modules/
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
+| v2.1.0 | 2026-11-07 | 包名纠偏闭环同步（yyc3-ide → yyc3-dev，d75b375） | YYC³ Team |
 | v2.0.0 | 2026-11-07 | 升级为完整 Readme：IDE 资产分析、CLI 双形态、包名勘误与源码映射 | YYC³ Team |
 | v1.0.0 | 2026-11-06 | 初版占位 | YYC³ Team |
 
