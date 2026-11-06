@@ -3,7 +3,7 @@ file: YYC3-Admin-Readme.md
 title: YYC³ Admin 深度技术分析拆分架构 Readme
 description: YYC³ Admin 系统管理应用 — 用户/RBAC/审计/安全/配置中心的深度技术分析、源码映射与拆分架构
 author: YYC³ Team <admin@0379.email>
-version: v2.0.0
+version: v2.1.0
 created: 2026-11-06
 updated: 2026-11-07
 status: active
@@ -77,7 +77,7 @@ yyc3-admin/src/app/modules/
 | # | 事项 | 状态/处理 |
 | ---- | ------ | ----------- |
 | 1 | 业务完整性 | ✅ 系统管理域最完整实现（含 RbacCenter），可直接作为 system-management 域的权威源 |
-| 2 | `modules/modules` 嵌套残留 | ⏳ 目录二次嵌套待清理（总纲阶段 0 纠偏项） |
+| 2 | `modules/modules` 嵌套残留 | ✅ 已清零（2026-11-07：60 文件/904K 零引用死簇删除，commit db6b7ba；tsc/测试/build 三绿复验） |
 | 3 | plist 规范 | ⏳ `com.yyc3.dashboard` 模板名 + 旧机器路径（`/Users/yanyu/Cloudpivotintellimatrix`），待统一为 `com.yyc3.app.admin(.server).plist` 并参数化 |
 | 4 | 模板副本收敛 | ⏳ shared/admin 副本待 workspace 化后改为包引用 |
 
@@ -92,6 +92,7 @@ yyc3-admin/src/app/modules/
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
+| v2.1.0 | 2026-11-07 | modules/modules 死簇清零同步（db6b7ba：60 文件/904K 零引用删除） | YYC³ Team |
 | v2.0.1 | 2026-11-07 | 自查整改：第八节截图数校准为 20 张（补系统设置-环境变量、系统设置-系统管理，实测） | YYC³ Team |
 | v2.0.0 | 2026-11-07 | 升级为完整 Readme：工程事实、目录结构、核心资产、源码映射与遗留问题 | YYC³ Team |
 | v1.0.0 | 2026-11-06 | 初版占位 | YYC³ Team |

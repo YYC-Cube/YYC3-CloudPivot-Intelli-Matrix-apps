@@ -3,7 +3,7 @@ file: YYC3-Ops-Readme.md
 title: YYC³ Ops 深度技术分析拆分架构 Readme
 description: YYC³ Ops 运维管理应用 — 操作中心/服务闭环/文件/数据库管理/Docker/报表导出的深度技术分析与拆分架构
 author: YYC³ Team <admin@0379.email>
-version: v2.0.0
+version: v2.1.0
 created: 2026-11-06
 updated: 2026-11-07
 status: active
@@ -36,7 +36,7 @@ complexity: advanced
 | 规模 | src 604 文件（246 tsx + 358 ts，全仓第一）· 组件文件 77 |
 | 路由 | `/` · operations · files · host-files · database · db-connections · loop · reports · export-center · connection-test · connection-monitor · docker + settings/users/theme/audit/storage/env-config/rbac |
 | 独有库 | `lib/docker-observer.ts`（Docker 观测） |
-| 冗余 | ⚠ 拖着完整 ai-family 副本（AIFamilyPage 全套）+ `modules/modules` 嵌套残留 |
+| 冗余 | ✅ 已清零（2026-11-07：ai-family 副本 49 文件 + modules/modules 60 文件零引用删除，commit db6b7ba） |
 
 ## 三、目录结构（实测）
 
@@ -76,15 +76,15 @@ yyc3-ops/src/app/modules/
 
 - **依赖核心**：Electron IPC 契约（src/shared/ipc-types）、src/database 引擎、ui 原子、useWebSocketData；
 - **与 monitor**：服务闭环消费监控跟进（follow-up），两侧共享 followup/service-loop 类型（须上浮核心类型包）；OperationChain/ConnectionMonitorPanel 两应用同源组件，收敛后各自保留路由入口；
-- **剥离项**：完整 ai-family 副本与本应用业务无关，阶段 4 移除；`modules/modules` 嵌套残留清理（阶段 0）。
+- **剥离项**：✅ 已完成（2026-11-07 · db6b7ba）——完整 ai-family 副本与 `modules/modules` 嵌套残留均已按零引用死簇删除。
 
 ## 七、拆分状态与遗留问题
 
 | # | 事项 | 状态/处理 |
 | ---- | ------ | ----------- |
 | 1 | 业务完整性 | ✅ 运维处置链自洽（操作/文件/数据库/Docker/报表），体量最大 |
-| 2 | ai-family 副本 | ⏳ 完整 AIFamilyPage 副本待移除（最大单笔冗余） |
-| 3 | `modules/modules` 嵌套 | ⏳ 阶段 0 清理 |
+| 2 | ai-family 副本 | ✅ 已移除（2026-11-07 · db6b7ba，零引用死簇 49 文件） |
+| 3 | `modules/modules` 嵌套 | ✅ 已清零（2026-11-07 · db6b7ba，60 文件） |
 | 4 | 跨域类型共享 | ⏳ followup/service-loop 类型与 monitor 双头维护，待上浮 |
 | 5 | plist 规范 | ⏳ `com.yyc3.dashboard` 模板名待统一 |
 
@@ -100,6 +100,7 @@ yyc3-ops/src/app/modules/
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
+| v2.1.0 | 2026-11-07 | 冗余清零同步（db6b7ba：ai-family 副本 49 文件 + modules/modules 60 文件零引用删除） | YYC³ Team |
 | v2.0.0 | 2026-11-07 | 升级为完整 Readme：运维处置链资产分析、最大冗余定位与剥离清单 | YYC³ Team |
 | v1.0.0 | 2026-11-06 | 初版占位 | YYC³ Team |
 

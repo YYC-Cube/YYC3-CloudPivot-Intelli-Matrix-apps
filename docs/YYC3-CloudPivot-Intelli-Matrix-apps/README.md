@@ -49,9 +49,9 @@ complexity: intermediate
 | 应用（apps/） | Readme | dev/生产端口 | 业务域 | 状态速记 |
 | --------------- | -------- | -------------- | -------- | ---------- |
 | yyc3-ai-family | [YYC3-AI-Family-Readme.md](./YYC3-AI-Family/YYC3-AI-Family-Readme.md) | 3220 / 3620 | AI Family 全域 + 内嵌智慧酒店 | 完整应用 · 时钟布局权威源 |
-| yyc3-monitor | [YYC3-Monitor-Readme.md](./YYC3-Monitor/YYC3-Monitor-Readme.md) | 3221 / 3621 | 监控中心 | 完整应用 · ⚠ 包名沿用单体待纠偏 |
-| yyc3-ops | [YYC3-Ops-Readme.md](./YYC3-Ops/YYC3-Ops-Readme.md) | 3222 / 3622 | 运维管理 | 完整应用 · 体量最大 · ⚠ ai-family 副本待移除 |
-| yyc3-dev | [YYC3-dev-Readme.md](./YYC3-dev/YYC3-dev-Readme.md) | 3223 / 3623 | 开发工具（YYC³ IDE） | 完整应用 · ⚠ 包名 `yyc3-ide` 待纠偏 |
+| yyc3-monitor | [YYC3-Monitor-Readme.md](./YYC3-Monitor/YYC3-Monitor-Readme.md) | 3221 / 3621 | 监控中心 | 完整应用 · ✅ 包名已对齐（2026-11-07） |
+| yyc3-ops | [YYC3-Ops-Readme.md](./YYC3-Ops/YYC3-Ops-Readme.md) | 3222 / 3622 | 运维管理 | 完整应用 · 体量最大 · ✅ 冗余副本已清零（2026-11-07） |
+| yyc3-dev | [YYC3-dev-Readme.md](./YYC3-dev/YYC3-dev-Readme.md) | 3223 / 3623 | 开发工具（YYC³ IDE） | 完整应用 · ✅ 包名已对齐 yyc3-dev（2026-11-07） |
 | yyc3-admin | [YYC3-Admin-Readme.md](./YYC3-Admin/YYC3-Admin-Readme.md) | 3224 / 3624 | 系统管理 | 完整应用 · 承担 system-management 规划位 |
 | yyc3-music | [YYC3-Music-Readme.md](./YYC3-Music/YYC3-Music-Readme.md) | 3225 / 3625 | 音乐子域（Subsonic 兼容层） | 完整应用 · ⚠ 与 ai-family 复制同源待收敛 |
 | yyc3-ai-assistant | [YYC3-Ai-Assistant-Readme.md](./YYC3-Ai-Assistant/YYC3-Ai-Assistant-Readme.md) | 3226 / 3626 | AI 对话/RAG/提示词库 | 完整应用 · 家族最小 |
