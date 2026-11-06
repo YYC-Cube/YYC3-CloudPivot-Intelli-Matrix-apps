@@ -10,7 +10,7 @@
 
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { GatewayOverview } from "../modules/gateway/GatewayOverview";
 import { ModelRegistry } from "../modules/gateway/ModelRegistry";
@@ -138,7 +138,7 @@ describe("Gateway 正身页", () => {
     expect(screen.getByTestId("gw-degraded-badge")).toBeInTheDocument();
   });
 
-  it("调试台/向量实验室/知识库页可达（占位含 testid）", () => {
+  it("调试台/向量实验室/知识库页可达（占位含 testid）", async () => {
     stubFetchDown();
     render(<Playground />);
     expect(screen.getByTestId("gateway-playground-page")).toBeInTheDocument();
@@ -148,5 +148,7 @@ describe("Gateway 正身页", () => {
     cleanup();
     render(<KnowledgeBase />);
     expect(screen.getByTestId("gateway-knowledge-page")).toBeInTheDocument();
+    // 收敛异步 reload：防 jsdom 环境销毁后 setDocs 触发 "window is not defined"（CI 慢调度暴露）
+    await act(async () => {});
   });
 });
