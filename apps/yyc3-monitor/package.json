@@ -1,5 +1,5 @@
 {
-  "name": "yyc3-cloudpivot-intelli-matrix",
+  "name": "yyc3-monitor",
   "version": "1.0.0",
   "description": "YYC³ CloudPivot Intelli-Matrix · 监控中心 —— 本地闭环多端推理矩阵数据看盘系统（独立运营版）",
   "main": "dist-electron/main.js",

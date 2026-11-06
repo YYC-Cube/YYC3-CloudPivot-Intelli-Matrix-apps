@@ -1,5 +1,5 @@
 {
-  "name": "yyc3-ide",
+  "name": "yyc3-dev",
   "version": "1.0.0",
   "description": "YYC³ IDE · 开发者工作站 —— 从 YYC³ CloudPivot Intelli-Matrix 拆分的独立运营应用（AI-IDE/低码预览/终端/设计系统）",
   "main": "dist-electron/main.js",
