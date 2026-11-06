@@ -1,0 +1,14 @@
+{
+  "name": "@yyc3/apps-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YYC³ 十应用家族 monorepo 底座（Packages P1 workspace 骨架 · Shape-2）— packages/* 单锁管理，apps/* 随 P2 分批入册（坑位 8）",
+  "author": "YanYuCloudCube Team <admin@0379.email>",
+  "license": "MIT",
+  "scripts": {
+    "lint:boundaries": "node scripts/check-boundaries.mjs",
+    "install:apps": "for a in apps/yyc3-*; do (cd \"$a\" && pnpm install --frozen-lockfile) || exit 1; done",
+    "build:all": "for a in apps/yyc3-*; do (cd \"$a\" && pnpm run build) || exit 1; done",
+    "test:all": "for a in apps/yyc3-*; do (cd \"$a\" && CI=true pnpm run test:ci) || exit 1; done"
+  }
+}

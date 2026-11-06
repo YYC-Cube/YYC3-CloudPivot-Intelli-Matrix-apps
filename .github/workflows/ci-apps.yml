@@ -20,6 +20,18 @@ permissions:
   contents: read
 
 jobs:
+  boundaries:
+    name: 虚拟包边界校验（P1）
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 跨应用引用扫描（零依赖，免安装）
+        run: node scripts/check-boundaries.mjs
+
   app:
     name: yyc3-${{ matrix.app }}
     runs-on: ubuntu-latest
