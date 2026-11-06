@@ -183,7 +183,7 @@ async function getProjectDetails(projectPath, projectName, config) {
                     const hashLimit = config.hashDepth === Infinity ? Infinity : config.hashDepth;
                     if (fileHashes.length < hashLimit) {
                         const content = await fs.readFile(filePath);
-                        const hash = crypto.createHash('md5').update(content).digest('hex');
+                        const hash = crypto.createHash('sha256').update(content).digest('hex');
                         fileHashes.push(hash);
                     }
                 } catch {}
@@ -612,10 +612,11 @@ async function analyzeRootDirectory(rootDir, config) {
     reportFiles.forEach(f => console.log(`   → ${f}`));
 
     if (config.autoOpenReport && reportFiles.length > 0) {
-        const { exec } = require('child_process');
+        const { execFile } = require('child_process');
         const mdFile = reportFiles.find(f => f.endsWith('.md'));
         if (mdFile) {
-            exec(`open "${mdFile}"`, (err) => {
+            // 2026-11-07 安全整改：exec 字符串拼接 → execFile 参数数组（消除命令注入面）
+            execFile('open', [mdFile], (err) => {
                 if (err) console.log('   (无法自动打开报告)');
             });
         }
@@ -997,8 +998,14 @@ async function menuHistory(config) {
 
         if (selected === BACK_VALUE) return;
 
-        const filePath = path.join(reportDir, selected);
-        const content = await fs.readFile(filePath, 'utf-8');
+        // 2026-11-07 安全整改：path.resolve 后校验报告目录边界（防 ../ 越出受限目录）
+        const reportRoot = path.resolve(reportDir);
+        const resolvedPath = path.resolve(reportRoot, selected);
+        if (resolvedPath !== reportRoot && !resolvedPath.startsWith(reportRoot + path.sep)) {
+            console.log('   ⚠ 非法报告路径，已拦截');
+            return;
+        }
+        const content = await fs.readFile(resolvedPath, 'utf-8');
         console.log(`\n📄 ${filePath}:\n`);
         if (selected.endsWith('.json')) {
             const data = JSON.parse(content);
