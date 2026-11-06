@@ -3,7 +3,7 @@ file: YYC3-Cloud-Intelli-Matrix-Packages共享包复用体系指导.md
 title: YYC³ Cloud Intelli-Matrix Packages 共享包复用体系指导
 description: YYC³ 十应用家族 packages 共享层必要性分析 — 复制粘贴实证、三方案对比、@yyc3/* 分层设计、工程坑位与 P0-P5 实施路线
 author: YYC³ Team <admin@0379.email>
-version: v1.2.0
+version: v1.3.0
 created: 2026-11-07
 updated: 2026-11-07
 status: active
@@ -152,7 +152,8 @@ find apps -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.mjs" \) \
 
 | 阶段 | 内容 | 交付物 | 验收标准 | 对应总纲阶段 |
 | ------ | ------ | -------- | ---------- | -------------- |
-| P0 ✅ 已执行（2026-11-07） | 盘点与裁决 | 3.2 命令产出的重复报告（**704 组/3347 冗余副本**）；gateway 漂移证据；包边界评审纪要 | 报告已入库《[P0重复盘点与漂移证据报告](./YYC3-Cloud-Intelli-Matrix-P0重复盘点与漂移证据报告.md)》；所有者裁决：**漂移归属延后至 P3 专项**（P1/P2 可先行，gateway 裁决前不接包）；Q4 折入路线（music=完整 packages 化试点候选）；Q6 证据裁结 | 阶段 0 延伸 |
+| P0 ✅ 已执行（2026-11-07） | 盘点与裁决 | 3.2 命令产出的重复报告（**704 组/3347 冗余副本**）；gateway 漂移证据；包边界评审纪要 | 报告已入库《[P0 报告](./YYC3-Cloud-Intelli-Matrix-P0重复盘点与漂移证据报告.md)》；所有者裁决：**漂移归属延后至 P3 专项**（P1/P2 可先行，gateway 裁决前不接包）；Q4 折入路线（music=完整 packages 化试点候选）；Q6 证据裁结 | 阶段 0 延伸 |
+| P1 ✅ 已执行（2026-11-07 · Shape-2） | workspace 骨架 | 根 package.json + pnpm-workspace.yaml（packages/* 成员）+ 边界扫描器（虚拟包规则：跨应用引用禁止） | 根安装 ✓ · 十应用 frozen 重装 10/10 ✓ · 十应用 tsc 全 0 ✓ · 构建地标锚定（react-vendor 779KB ≈ 10 月审计值）· apps/ 零触碰；**Shape-2 裁决**：apps 暂不入 workspace（实测 454 包漂移违锁步红线），随 P2 逐个迁移（坑位 8），迁移解析策略待裁决 | 阶段 1 前置 |
 | P1 | workspace 骨架 | 根 package.json + pnpm-workspace.yaml；dependency-cruiser/boundaries 规则（此时按「虚拟包」目录规则约束现有复制代码的 import 边界） | 全十应用 `pnpm i` 一次通过；边界校验 CI 门禁生效；构建体积零变化 | 阶段 1 前置 |
 | P2 | 基础包 | `@yyc3/shared`、`@yyc3/database`；十应用 database/shared 目录删除改包引用 | md5 重复（database/shared/ipc-types）归零；全部应用测试绿 | 阶段 4 第一步 |
 | P3 | UI 包（= yyc3-ui 规划位落地） | `@yyc3/ui`；十应用 `components/ui/`+`modules/shared/` 删除 | 十应用 UI 视觉回归（截图对照）零差异；Tailwind @source 生效；主包体积不劣化 | 阶段 4 第二步 |
@@ -223,7 +224,8 @@ find apps -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.mjs" \) \
 ## 变更历史
 
 | 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| ---- | ---- | ---- | ---- |
+| v1.3.0 | 2026-11-07 | P1 已执行标注（Shape-2）：根骨架 + 边界扫描器落地、454 包漂移实测→apps 暂不入 workspace（锁步保全）、坑位 8 分批纪律确认、混合态清装教训 | YYC³ Team |
 | v1.2.0 | 2026-11-07 | P0 已执行标注：盘点报告入库（704 组/3347 副本）+ 三项所有者裁决（漂移延后 P3/music 试点/所有者代行）+ Q6 证据裁结；新增 P0 证据报告文档 | YYC³ Team |
 | v1.1.1 | 2026-11-07 | 自查整改：§3.1 证据表按独立 md5 复验精化（Layout.tsx 4 组变体清单）· §九截图数 69→74 | YYC³ Team |
 | v1.1.0 | 2026-11-07 | 新增第十一节：衔接 2026-10-09 历史蓝图（swap 恢复），包映射裁决 + 工程资产采纳（dependency-cruiser 规则集/分层覆盖率/体积门禁） | YYC³ Team |
