@@ -1,5 +1,8 @@
 # ═══ YYC³ 家族仓库 .gitignore（2026-10-07 推送版）═══
 
+# 项目分离源
+YYC3-CloudPivot-Intelli-Matrix
+
 # 依赖与构建产物（yyc3-22 同步后 pnpm i / pnpm build 重建）
 node_modules/
 dist/

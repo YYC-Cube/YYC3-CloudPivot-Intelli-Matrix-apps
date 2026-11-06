@@ -1,8 +1,0 @@
-{
-  "appId": "com.yyc3.app.ai-family",
-  "appName": "YYC³ AI Family",
-  "webDir": "dist",
-  "server": {
-    "androidScheme": "https"
-  }
-}

@@ -1,6 +1,6 @@
 # 贡献指南 · CONTRIBUTING
 
-感谢关注 YYC³ 家族项目！贡献前请先阅读 [团队标准规范 SSOT](../../YYC3-团队通用-标准规范/)。
+感谢关注 YYC³ 家族项目！贡献前请先阅读 [团队标准规范 SSOT](docs/YYC3-团队通用-标规文档/README.md)（格式规范 / 命名规范 / 标头标尾 / 文档闭环）。
 
 ## 🌿 分支规范
 
@@ -29,6 +29,12 @@ test: 测试          build: 构建         chore: 杂务
 3. 提交（遵循上述规范，一次提交一件事）
 4. Push 并发起 PR（关联 Issue，说明验证方式）
 5. 通过 CI 与维护者审查后合并
+
+## 📄 文档与 AI 协同
+
+- 新增/修订文档遵循标规《标头标尾》唯一标准：front matter 12 字段顺序固定、`tags` 写合法 YAML 流式序列 `[a, b, c]`、正文 `YYC³` / 路径与代码 `YYC3`；
+- 拆分架构类结论先对照《[深度技术分析拆分架构指南](docs/YYC3-CloudPivot-Intelli-Matrix-apps/README.md)》与《[应用名单 SSOT](docs/YYC3-CloudPivot-Intelli-Matrix-apps/YYC3-Cloud-Intelli-Matrix-拆分APPS.md)》，以源码实测为准；
+- AI 协同会话按《[AI 智能衔接提示词文档](docs/YYC3-项目开发-智能协同/YYC3-CPIM-Apps-AI智能衔接提示词文档.md)》完成入职与存档。
 
 ## 📄 许可
 
