@@ -58,5 +58,6 @@ overrides:
   # 双保险处置：冷却期收紧至 10h（两包已过窗口）+ 两包回钉前版免疫后续浮动；
   # 家族治理以 lockfile 锁定 + GHSA 豁免登记制为长期口径
   minimumReleaseAge: 600
-  'es-toolkit@1.53.2': 1.53.1
-  'react-resizable-panels@4.19.1': 4.19.0
+  # 裸名键=全规格强制（@版本键只匹配精确规格，recharts 的 ^1.53.2 不命中——CI 实证）
+  es-toolkit: 1.53.1
+  react-resizable-panels: 4.19.0
