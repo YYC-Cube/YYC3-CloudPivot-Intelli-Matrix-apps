@@ -176,6 +176,12 @@ importers:
       '@xterm/xterm':
         specifier: ^6.0.0
         version: 6.0.0
+      '@yyc3/database':
+        specifier: link:../../packages/database
+        version: link:../../packages/database
+      '@yyc3/shared':
+        specifier: link:../../packages/shared
+        version: link:../../packages/shared
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1

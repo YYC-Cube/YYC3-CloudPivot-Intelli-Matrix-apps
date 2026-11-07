@@ -26,8 +26,8 @@ import {
 } from "lucide-react";
 import { GlassCard } from "../shared/GlassCard";
 import { ViewContext } from "../../lib/view-context";
-import { connectionManager } from "../../../database/ConnectionManager";
-import type { ConnectionInfo, HealthCheckResult, PoolStats } from "../../../database/types";
+import { connectionManager } from "@yyc3/database/ConnectionManager";
+import type { ConnectionInfo, HealthCheckResult, PoolStats } from "@yyc3/database/types";
 import { useDbConnSlice } from "../../store/slices/db-conn-slice";
 
 interface ConnectionMonitorProps {
