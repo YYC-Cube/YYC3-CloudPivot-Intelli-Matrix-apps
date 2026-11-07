@@ -3,7 +3,7 @@ file: YYC3-Cloud-Intelli-Matrix-Packages共享包复用体系指导.md
 title: YYC³ Cloud Intelli-Matrix Packages 共享包复用体系指导
 description: YYC³ 十应用家族 packages 共享层必要性分析 — 复制粘贴实证、三方案对比、@yyc3/* 分层设计、工程坑位与 P0-P5 实施路线
 author: YYC³ Team <admin@0379.email>
-version: v1.3.0
+version: v1.4.0
 created: 2026-11-07
 updated: 2026-11-07
 status: active
@@ -130,7 +130,7 @@ find apps -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.mjs" \) \
 ### 5.3 包形态与工程约定
 
 - **源码型包**：`package.json` 的 `exports` 直接指向 `./src/index.ts`（Vite 8 dev/build 原生支持，无预构建步骤）；`types` 字段同址，TS 直接解析；
-- **workspace 协议**：apps 侧一律 `"@yyc3/ui": "workspace:*"`，杜绝版本漂移；
+- **workspace 协议**：apps 侧一律 `"@yyc3/ui": "workspace:*"`，杜绝版本漂移；**【2026-11-07 P2 修订】**apps 入 workspace 前的过渡期以 `link:../../packages/*` 桥接消费（零解析漂移；P1 实测 apps 入册触发 454 包漂移违锁步红线），入册时一行改回 workspace:*；
 - **peerDependencies 强制**：react/react-dom/tailwindcss 只能声明为 peer（防 React 19 双实例）；CI 加 `pnpm dedupe --check`；
 - **根 workspace 文件**：新增根 `package.json`（private、packageManager 锁 pnpm 9、scripts 聚合 lint/test/type-check）与 `pnpm-workspace.yaml`（`apps/*` + `packages/*`）；
 - **命名纪律**：包名小写 `@yyc3/<kebab>`，与目录一一对应（吸取 yyc3-dev=`yyc3-ide` 教训）。
@@ -153,9 +153,9 @@ find apps -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.mjs" \) \
 | 阶段 | 内容 | 交付物 | 验收标准 | 对应总纲阶段 |
 | ------ | ------ | -------- | ---------- | -------------- |
 | P0 ✅ 已执行（2026-11-07） | 盘点与裁决 | 3.2 命令产出的重复报告（**704 组/3347 冗余副本**）；gateway 漂移证据；包边界评审纪要 | 报告已入库《[P0 报告](./YYC3-Cloud-Intelli-Matrix-P0重复盘点与漂移证据报告.md)》；所有者裁决：**漂移归属延后至 P3 专项**（P1/P2 可先行，gateway 裁决前不接包）；Q4 折入路线（music=完整 packages 化试点候选）；Q6 证据裁结 | 阶段 0 延伸 |
-| P1 ✅ 已执行（2026-11-07 · Shape-2） | workspace 骨架 | 根 package.json + pnpm-workspace.yaml（packages/* 成员）+ 边界扫描器（虚拟包规则：跨应用引用禁止） | 根安装 ✓ · 十应用 frozen 重装 10/10 ✓ · 十应用 tsc 全 0 ✓ · 构建地标锚定（react-vendor 779KB ≈ 10 月审计值）· apps/ 零触碰；**Shape-2 裁决**：apps 暂不入 workspace（实测 454 包漂移违锁步红线），随 P2 逐个迁移（坑位 8），迁移解析策略待裁决 | 阶段 1 前置 |
+| P1 ✅ 已执行（2026-11-07 · Shape-2） | workspace 骨架 | 根 package.json + pnpm-workspace.yaml（packages/* 成员）+ 边界扫描器（虚拟包规则：跨应用引用禁止） | 根安装 ✓ · 十应用 frozen 重装 10/10 ✓ · 十应用 tsc 全 0 ✓ · 构建地标锚定（react-vendor 779KB ≈ 10 月审计值）· apps/ 零触碰；**Shape-2 裁决**：apps 暂不入 workspace，随 P2 以 **link: 桥接**逐个消费共享包（锁步零漂移） | 预骨位 1 前置 |
 | P1 | workspace 骨架 | 根 package.json + pnpm-workspace.yaml；dependency-cruiser/boundaries 规则（此时按「虚拟包」目录规则约束现有复制代码的 import 边界） | 全十应用 `pnpm i` 一次通过；边界校验 CI 门禁生效；构建体积零变化 | 阶段 1 前置 |
-| P2 | 基础包 | `@yyc3/shared`、`@yyc3/database`；十应用 database/shared 目录删除改包引用 | md5 重复（database/shared/ipc-types）归零；全部应用测试绿 | 阶段 4 第一步 |
+| P2 🟩 Stage-A 已执行（2026-11-07） | 基础包 | `@yyc3/shared`（25 全同源类型 + config-validator + yyc3-icons + ipc-types）+ `@yyc3/database`（9 引擎 + database-types/storage 适配件归位）；**裁决篮六件**（env-config/api-config/ui-types/validators/ollama-url/sdk-types）留应用侧待 P3 裁决 | 双包 tsc 真绿 0/0 ✓ · workspace:* 链接 ✓ · CI 假绿修正（sdk-types 依赖 ui-types）；**Stage-B 待续**：应用消费走 link: 桥接（零漂移），admin 试点先行 | 阶段 4 第一步 |
 | P3 | UI 包（= yyc3-ui 规划位落地） | `@yyc3/ui`；十应用 `components/ui/`+`modules/shared/` 删除 | 十应用 UI 视觉回归（截图对照）零差异；Tailwind @source 生效；主包体积不劣化 | 阶段 4 第二步 |
 | P4 | 核心包 | `@yyc3/core`（含 AgentClockLayout）+ `@yyc3/agent` + `@yyc3/electron-shell` + `@yyc3/deploy` 模板化 | 时钟布局抽离四步流程完成（模块拆分指导第七节）；electron 三平台构建通过；新应用可用「模板+依赖」创建（R2 达成） | 阶段 2+3 产物包化 |
 | P5 | 业务域包（按需） | `@yyc3/admin-kit`、`@yyc3/music-core`、`@yyc3/business-comm` 等 | music/digital-human 的 business 副本剥离；ai-family↔music 音乐组件同源收敛 | 阶段 4 收尾 |
@@ -225,6 +225,7 @@ find apps -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.mjs" \) \
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | ---- | ---- |
+| v1.4.0 | 2026-11-07 | P2 Stage-A 已执行标注 + §5.3 link: 桥接修订（过渡期消费协议）+ 裁决篮五件登记（env-config/api-config/ui-types/validators/ollama-url 留应用侧，P3 裁决） | YYC³ Team |
 | v1.3.0 | 2026-11-07 | P1 已执行标注（Shape-2）：根骨架 + 边界扫描器落地、454 包漂移实测→apps 暂不入 workspace（锁步保全）、坑位 8 分批纪律确认、混合态清装教训 | YYC³ Team |
 | v1.2.0 | 2026-11-07 | P0 已执行标注：盘点报告入库（704 组/3347 副本）+ 三项所有者裁决（漂移延后 P3/music 试点/所有者代行）+ Q6 证据裁结；新增 P0 证据报告文档 | YYC³ Team |
 | v1.1.1 | 2026-11-07 | 自查整改：§3.1 证据表按独立 md5 复验精化（Layout.tsx 4 组变体清单）· §九截图数 69→74 | YYC³ Team |
