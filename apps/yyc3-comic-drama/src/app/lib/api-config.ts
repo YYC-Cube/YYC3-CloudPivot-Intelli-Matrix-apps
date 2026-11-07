@@ -30,7 +30,7 @@ import {
   formatValidationErrors,
   type ConfigValidationResult,
   type ConfigValidationError,
-} from "./config-validator";
+} from "@yyc3/shared/lib/config-validator";
 import { captureError } from "./error-handler";
 
 const STORAGE_KEY = "yyc3:comic-drama:api_endpoints";
