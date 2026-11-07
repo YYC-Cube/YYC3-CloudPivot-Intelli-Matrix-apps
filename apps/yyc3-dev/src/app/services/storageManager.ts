@@ -9,9 +9,9 @@
  * @tags: [module]
  */
 
-import { DatabaseAdapter } from "../../database/DatabaseAdapter";
-import { connectionManager } from "../../database/ConnectionManager";
-import type { StorageConfig, StorageStatus, StorageEvent, OfflineQueueItem, SyncData } from "../types/storage";
+import { DatabaseAdapter } from "@yyc3/database/DatabaseAdapter";
+import { connectionManager } from "@yyc3/database/ConnectionManager";
+import type { StorageConfig, StorageStatus, StorageEvent, OfflineQueueItem, SyncData } from "@yyc3/database/storage";
 import type { Model, Agent, NodeStatusRecord } from "../types";
 
 const STORAGE_CONFIG_KEY = "yyc3_storage_config";

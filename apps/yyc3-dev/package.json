@@ -39,6 +39,8 @@
     "ide:sandbox": "node --experimental-strip-types cli/yyc-ide.ts sandbox probe"
   },
   "dependencies": {
+    "@yyc3/shared": "link:../../packages/shared",
+    "@yyc3/database": "link:../../packages/database",
     "@codemirror/lang-css": "^6.3.1",
     "@codemirror/lang-html": "^6.4.11",
     "@codemirror/lang-javascript": "^6.2.5",
