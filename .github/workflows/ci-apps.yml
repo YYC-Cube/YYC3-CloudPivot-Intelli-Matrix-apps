@@ -32,6 +32,29 @@ jobs:
       - name: 跨应用引用扫描（零依赖，免安装）
         run: node scripts/check-boundaries.mjs
 
+  packages:
+    name: 共享包 tsc（P2）
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+        id: pkgcache
+      - name: 根安装（链接两包 + zod）
+        run: pnpm install --frozen-lockfile
+      - name: 双包类型检查
+        run: |
+          (cd packages/shared && pnpm exec tsc --noEmit)
+          (cd packages/database && pnpm exec tsc --noEmit)
+        shell: bash
+
   app:
     name: yyc3-${{ matrix.app }}
     runs-on: ubuntu-latest
