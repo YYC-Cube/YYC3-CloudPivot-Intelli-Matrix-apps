@@ -11,13 +11,12 @@ const root = process.cwd();
 const md5 = (f) => createHash("md5").update(readFileSync(f)).digest("hex");
 const quiet = process.argv.includes("--quiet");
 
-// 包事实源清单（P2 Stage-A 落地集）
+// 包事实源清单（P2 Stage-A 落地集；P3 后 env-config/api-config/ui-types/validators/
+// ollama-url/sdk-types 六件为「工厂+壳」形态——壳有意与包不同，退出 md5 巡检目录）
 const sharedFiles = readdirSync(join(root, "packages/shared/src/types"))
-  .filter((f) => f.endsWith(".ts"))
+  .filter((f) => f.endsWith(".ts") && f !== "ui-types.ts" && f !== "sdk-types.ts")
   .map((f) => ({ cat: "types", name: f, pkg: join("packages/shared/src/types", f), app: join("src/app/types", f) }));
 const sharedExtra = [
-  { cat: "lib", name: "config-validator.ts", pkg: "packages/shared/src/lib/config-validator.ts", app: "src/app/lib/config-validator.ts" },
-  { cat: "lib", name: "yyc3-icons.ts", pkg: "packages/shared/src/lib/yyc3-icons.ts", app: "src/app/lib/yyc3-icons.ts" },
   { cat: "ipc", name: "ipc-types.ts", pkg: "packages/shared/src/shared/ipc-types.ts", app: "src/shared/ipc-types.ts" },
 ];
 const dbFiles = readdirSync(join(root, "packages/database/src"))
