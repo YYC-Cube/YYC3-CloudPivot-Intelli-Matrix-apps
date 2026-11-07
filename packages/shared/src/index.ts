@@ -33,7 +33,6 @@ export * from "./types/node-types";
 export * from "./types/operation-types";
 export * from "./types/patrol-types";
 export * from "./types/report-export-types";
-export * from "./types/sdk-types";
 export * from "./types/security-types";
 export * from "./types/service-loop-types";
 export * from "./types/sync-types";
