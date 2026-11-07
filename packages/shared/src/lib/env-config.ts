@@ -79,7 +79,7 @@ export interface EnvConfig {
 // 工厂（P3 裁决：IDB_NAME 为唯一应用差异值，参数注入）
 // ============================================================
 
-export function createEnvConfig(options: { idbName: string; systemName?: string }) {
+export function createEnvConfig(options: { idbName: string; systemName?: string; systemVersion?: string }) {
 
 // ============================================================
 // 默认值 (仅在 env 和 localStorage 都未设置时使用)
@@ -87,7 +87,7 @@ export function createEnvConfig(options: { idbName: string; systemName?: string 
 
 const DEFAULTS: EnvConfig = {
   SYSTEM_NAME: options.systemName ?? "YYC³ Cloud Intelli-Matrix",
-  SYSTEM_VERSION: "3.4.1",
+  SYSTEM_VERSION: options.systemVersion ?? "3.4.1",
   SYSTEM_BUILD: "2026.04.16",
 
   API_BASE_URL: "http://localhost:3113/api",
