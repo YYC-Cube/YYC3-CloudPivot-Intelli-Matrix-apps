@@ -133,8 +133,9 @@ describe("Gateway 正身页", () => {
     expect(screen.getByTestId("gateway-canary-page")).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.getByTestId("canary-timeline")).toBeInTheDocument();
+      // 事件行异步渲染（CI 慢调度下 timeline 先于 event-0 出现）
+      expect(screen.getByTestId("canary-event-0")).toBeInTheDocument();
     });
-    expect(screen.getByTestId("canary-event-0")).toBeInTheDocument();
     expect(screen.getByTestId("gw-degraded-badge")).toBeInTheDocument();
   });
 
