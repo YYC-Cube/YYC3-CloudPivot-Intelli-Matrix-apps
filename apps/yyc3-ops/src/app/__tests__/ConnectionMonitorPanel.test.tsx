@@ -17,7 +17,7 @@ import * as React from "react";
 
 // ─── Mocks ─────────────────────────────────────────────────
 
-vi.mock("../../database/ConnectionManager", () => ({
+vi.mock("@yyc3/database/ConnectionManager", () => ({
   connectionManager: {
     getConnection: vi.fn(),
     healthCheck: vi.fn(),
@@ -41,7 +41,7 @@ vi.mock("../modules/shared/GlassCard", () => ({
 
 import { ConnectionMonitorPanel } from "../modules/ops/ConnectionMonitorPanel";
 import { useDbConnSlice } from "../store/slices/db-conn-slice";
-import { connectionManager } from "../../database/ConnectionManager";
+import { connectionManager } from "@yyc3/database/ConnectionManager";
 
 // ─── Helpers ───────────────────────────────────────────────
 

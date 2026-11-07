@@ -15,7 +15,7 @@ import { StorageConfigPanel } from "./StorageConfigPanel";
 import { StorageSyncStatus } from "./StorageSyncStatus";
 import { useI18n } from "../../hooks/useI18n";
 import { storageManager } from "../../services/storageManager";
-import type { StorageConfig } from "../../types/storage";
+import type { StorageConfig } from "@yyc3/database/storage";
 
 export function StorageManager() {
   const { t } = useI18n();

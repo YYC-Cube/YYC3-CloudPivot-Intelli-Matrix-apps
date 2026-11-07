@@ -11,7 +11,7 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { StorageManager } from "../services/storageManager";
-import type { StorageConfig, StorageEvent } from "../types/storage";
+import type { StorageConfig, StorageEvent } from "@yyc3/database/storage";
 
 // 模拟 localStorage
 const localStorageMock = (() => {
@@ -41,7 +41,7 @@ Object.defineProperty(navigator, "onLine", {
 });
 
 // 模拟 DatabaseAdapter
-vi.mock("../../database/DatabaseAdapter", () => ({
+vi.mock("@yyc3/database/DatabaseAdapter", () => ({
   DatabaseAdapter: vi.fn().mockImplementation(() => ({
     getModels: vi.fn().mockResolvedValue([]),
     getAgents: vi.fn().mockResolvedValue([]),
@@ -53,7 +53,7 @@ vi.mock("../../database/DatabaseAdapter", () => ({
 }));
 
 // 模拟 ConnectionManager
-vi.mock("../../database/ConnectionManager", () => ({
+vi.mock("@yyc3/database/ConnectionManager", () => ({
   connectionManager: {
     getConnection: vi.fn().mockReturnValue(null),
     createConnection: vi.fn().mockResolvedValue(undefined),
