@@ -53,7 +53,10 @@ overrides:
   # 否则包内原子与应用组件形成双 React 实例（Invalid hook call 根因）
   react: 19.2.6
   react-dom: 19.2.6
-  # 供应链冷却关闭（2026-11-07）：pnpm 12 新默认 minimumReleaseAge 拦截新发布包
-  # （es-toolkit@1.53.2 昨日发布被拒）；家族治理以 lockfile 锁定 + GHSA 豁免
-  # 登记制（DeepStack 先例）替代时间冷却，复现性以锁文件保证
-  minimumReleaseAge: 0
+  # 供应链冷却（2026-11-07）：pnpm 12 新默认 minimumReleaseAge=24h 拦截新发布包
+  # （es-toolkit@1.53.2 / react-resizable-panels@4.19.1 昨日发布被 CI 拒）。
+  # 双保险处置：冷却期收紧至 10h（两包已过窗口）+ 两包回钉前版免疫后续浮动；
+  # 家族治理以 lockfile 锁定 + GHSA 豁免登记制为长期口径
+  minimumReleaseAge: 600
+  'es-toolkit@1.53.2': 1.53.1
+  'react-resizable-panels@4.19.1': 4.19.0
