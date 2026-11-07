@@ -110,8 +110,9 @@ describe("Gateway 正身页", () => {
     expect(screen.getByTestId("gateway-models-page")).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.getByTestId("registry-manage-table")).toBeInTheDocument();
+      // 徽标与管控表同为异步批次渲染（CI 慢调度下分帧出现）
+      expect(screen.getByTestId("gw-degraded-badge")).toBeInTheDocument();
     });
-    expect(screen.getByTestId("gw-degraded-badge")).toBeInTheDocument();
   });
 
   it("流量观测页：三件套指标 + 预算水位线", async () => {
