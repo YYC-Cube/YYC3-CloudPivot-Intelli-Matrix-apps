@@ -35,7 +35,7 @@ import { useI18n } from "../../hooks/useI18n";
 import { isCryptoAvailable } from "../../lib/crypto-vault";
 import { downloadFullBackup, importFullBackup } from "../../lib/full-backup";
 import { useProviderSlice, useSettingsSSOT } from "../../store";
-import type { ModelProviderDef } from "../../types/model-provider-types";
+import type { ModelProviderDef } from "@yyc3/shared/types/model-provider-types";
 import {
   exportStoreData,
   importStoreData,
