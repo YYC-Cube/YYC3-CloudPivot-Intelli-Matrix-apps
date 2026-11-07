@@ -31,6 +31,8 @@ jobs:
           node-version: 20
       - name: 跨应用引用扫描（零依赖，免安装）
         run: node scripts/check-boundaries.mjs
+      - name: 家族共享件漂移巡检（P2 · 零依赖）
+        run: node scripts/check-drift.mjs --quiet
 
   packages:
     name: 共享包 tsc（P2）
