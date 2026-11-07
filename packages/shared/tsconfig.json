@@ -12,6 +12,5 @@
     "noEmit": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src"],
-  "exclude": ["src/types/ui-types.ts", "src/types/index.ts", "src/types/database-types.ts", "src/types/storage.ts"]
+  "include": ["src"]
 }
