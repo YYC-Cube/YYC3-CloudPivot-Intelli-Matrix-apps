@@ -28,7 +28,7 @@ import type {
   ChatRole,
   SDKChatResponse,
 } from "../types";
-import { getOllamaChatUrl } from "./ollama-url";
+import { getOllamaChatUrl } from "@yyc3/shared/lib/ollama-url";
 import { getEnvConfig } from "./env-config";
 
 // ============================================================

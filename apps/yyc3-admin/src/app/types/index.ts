@@ -114,7 +114,7 @@ export type {
   SDKConnectionStatus, ChatRole, ChatSession,
   SDKCapability, SDKUsageStats, SDKProviderCapabilities,
   SDKChatRequest, SDKChatResponse,
-} from "./sdk-types";
+} from "@yyc3/shared/types/sdk-types";
 
 // ── Inference ──
 export type {

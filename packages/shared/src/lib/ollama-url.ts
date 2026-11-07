@@ -9,7 +9,11 @@
  * @tags: [lib]
  */
 
-import { env } from "./env-config";
+import { createEnvConfig } from "./env-config";
+
+// 包内默认实例：OLLAMA_* 键在各应用实例间无差异（唯一应用差异 = IDB_NAME），
+// 故 ollama-url 绑定包内默认实例即可（P3 工厂注入裁决的伴生设计）
+const { env } = createEnvConfig({ idbName: "yyc3_shared_ollama" });
 
 // ============================================================
 // 环境检测

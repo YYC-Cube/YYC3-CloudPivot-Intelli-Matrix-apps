@@ -20,7 +20,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { testAIConnection, type AIConnectionConfig } from '../../lib/connection-test-engine';
 import { env } from '../../lib/env-config';
-import { getOllamaTagsUrl } from '../../lib/ollama-url';
+import { getOllamaTagsUrl } from '@yyc3/shared/lib/ollama-url';
 import type {
   ConfiguredModel,
   ModelProviderDef,

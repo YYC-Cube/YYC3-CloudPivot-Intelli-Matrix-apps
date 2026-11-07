@@ -35,7 +35,7 @@ export interface LocalStore<T extends { id: string }> {
   transaction: () => Transaction<T>;
 
   // 新增：验证支持
-  validate: (item: Partial<T>) => import("./validators").ValidationResult;
+  validate: (item: Partial<T>) => import("@yyc3/shared/lib/validators").ValidationResult;
 
   // 新增：缓存控制
   clearCache: () => void;
@@ -71,7 +71,7 @@ export interface StoreOptions<T extends { id: string }> {
   storageKey: string;
   defaults: T[];
   idPrefix?: string;
-  validator?: (item: Partial<T>) => import("./validators").ValidationResult;
+  validator?: (item: Partial<T>) => import("@yyc3/shared/lib/validators").ValidationResult;
   debounceMs?: number;
   maxCacheSize?: number;
 }
