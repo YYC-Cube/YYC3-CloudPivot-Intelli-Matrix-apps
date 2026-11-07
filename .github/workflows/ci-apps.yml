@@ -83,6 +83,9 @@ jobs:
           cache: pnpm
           cache-dependency-path: apps/*/pnpm-lock.yaml
 
+      - name: Root install for shared packages deps
+        run: pnpm install --frozen-lockfile
+
       - name: Install (frozen lockfile)
         run: pnpm install --frozen-lockfile
         working-directory: apps/yyc3-${{ matrix.app }}
