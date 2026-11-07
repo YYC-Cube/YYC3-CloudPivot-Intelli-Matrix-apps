@@ -9,7 +9,7 @@
  * @tags: [types],[ui]
  */
 
-import type { ModelProviderId } from "./model-provider-types";
+import type { ModelProviderId } from "@yyc3/shared/types/model-provider-types";
 
 /** AI 助理聊天消息 */
 export interface ChatMessage {

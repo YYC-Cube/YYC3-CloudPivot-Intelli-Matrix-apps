@@ -18,8 +18,8 @@ import { Switch } from "../../components/ui/switch";
 import { Slider } from "../../components/ui/slider";
 import { Alert, AlertDescription } from "../../components/ui/alert";
 import { useI18n } from "../../hooks/useI18n";
-import type { StorageConfig, StorageType } from "../../types/storage";
-import type { DatabaseConfig } from "../../../database/types";
+import type { StorageConfig, StorageType } from "@yyc3/database/storage";
+import type { DatabaseConfig } from "@yyc3/database/types";
 
 interface StorageConfigPanelProps {
   config: StorageConfig;
