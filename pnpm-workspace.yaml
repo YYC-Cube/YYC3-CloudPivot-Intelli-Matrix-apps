@@ -60,4 +60,4 @@ overrides:
   minimumReleaseAge: 600
   # 裸名键=全规格强制（@版本键只匹配精确规格，recharts 的 ^1.53.2 不命中——CI 实证）
   es-toolkit: 1.53.1
-  react-resizable-panels: 4.19.0
+  react-resizable-panels: 4.18.1
