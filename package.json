@@ -2,6 +2,7 @@
   "name": "@yyc3/apps-monorepo",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@12.14.0",
   "description": "YYC³ 十应用家族 monorepo 底座（Packages P1 workspace 骨架 · Shape-2）— packages/* 单锁管理，apps/* 随 P2 分批入册（坑位 8）",
   "author": "YanYuCloudCube Team <admin@0379.email>",
   "license": "MIT",
