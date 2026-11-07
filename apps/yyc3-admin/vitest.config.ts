@@ -6,7 +6,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   resolve: {
+    // P3：React 单实例去重（包内原子与应用同副本，消除双实例 hook 崩溃）
+    dedupe: ["react", "react-dom"],
     alias: {
+      // P3：ui 原子唯一事实源 = @yyc3/ui（先于 @ 别名匹配）
+      "@/components/ui": path.resolve(__dirname, "../../packages/ui/src"),
       "@": path.resolve(__dirname, "./src"),
     },
   },

@@ -49,3 +49,7 @@ overrides:
   '@tootallnate/once': '^3.0.1'
   brace-expansion: '^2.0.2'
   tar: '^7.5.11'
+  # React 单实例钉版（P3 @yyc3/ui）：packages/* 的 react 必须与十应用锁步同版，
+  # 否则包内原子与应用组件形成双 React 实例（Invalid hook call 根因）
+  react: 19.2.6
+  react-dom: 19.2.6

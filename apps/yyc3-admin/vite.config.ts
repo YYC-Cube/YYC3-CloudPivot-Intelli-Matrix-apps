@@ -34,7 +34,11 @@ export default defineConfig({
     tailwindcss(),
   ].filter(Boolean),
   resolve: {
+    // P3：React 单实例去重
+    dedupe: ['react', 'react-dom'],
     alias: {
+      // P3：ui 原子唯一事实源 = @yyc3/ui（先于 @ 别名匹配）
+      '@/components/ui': path.resolve(__dirname, '../../packages/ui/src'),
       '@': path.resolve(__dirname, './src'),
     },
   },
