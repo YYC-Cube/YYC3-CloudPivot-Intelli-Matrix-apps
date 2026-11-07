@@ -1,0 +1,26 @@
+{
+  "name": "@yyc3/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "YYC3 shared base package (P2, source-type). 31 md5-identical types + config-validator + yyc3-icons + ipc-types. Drifted files (env-config, api-config, ui-types, validators, ollama-url) deferred to P3 adjudication basket.",
+  "author": "YanYuCloudCube Team <admin@0379.email>",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": [
+      "./src/*.ts",
+      "./src/*.tsx",
+      "./src/*/index.ts",
+      "./src/*"
+    ]
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "@types/react": "^19.2.14",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@yyc3/database",
+  "version": "0.1.0",
+  "private": true,
+  "description": "YYC3 local database engine package (P2, source-type). Nine md5-identical engine files from apps src/database. DatabaseAdapter imports domain types from @yyc3/shared.",
+  "author": "YanYuCloudCube Team <admin@0379.email>",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": [
+      "./src/*.ts",
+      "./src/*.tsx",
+      "./src/*/index.ts",
+      "./src/*"
+    ]
+  },
+  "dependencies": {
+    "@yyc3/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "typescript": "^5.9.3"
+  }
+}
