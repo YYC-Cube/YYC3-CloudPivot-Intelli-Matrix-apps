@@ -19,7 +19,7 @@ import React, { type ReactElement } from "react";
 import { render, type RenderOptions, type RenderResult } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { I18nContext } from "../../hooks/useI18n";
-import type { Locale, LocaleInfo } from "../../types/i18n-types";
+import type { Locale, LocaleInfo } from "@yyc3/shared/types/i18n-types";
 
 // Re-export commonly used testing utilities
 export { screen, waitFor, act, fireEvent, within } from "@testing-library/react";

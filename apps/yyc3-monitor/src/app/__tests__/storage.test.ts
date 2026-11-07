@@ -10,7 +10,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import type { StorageConfig, StorageStatus, StorageEvent, SyncData, OfflineQueueItem } from "../types/storage";
+import type { StorageConfig, StorageStatus, StorageEvent, SyncData, OfflineQueueItem } from "@yyc3/database/storage";
 
 describe("存储类型定义测试", () => {
   describe("StorageConfig", () => {

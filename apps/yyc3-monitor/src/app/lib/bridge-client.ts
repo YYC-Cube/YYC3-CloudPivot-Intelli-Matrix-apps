@@ -22,7 +22,7 @@ import type {
   OpenDialogOptions,
   SaveDialogOptions,
   MessageDialogOptions,
-} from "../../shared/ipc-types";
+} from "@yyc3/shared/shared/ipc-types";
 
 /**
  * 检查是否在 Electron 环境中

@@ -19,7 +19,7 @@ import { Alert, AlertDescription, AlertTitle } from "../../components/ui/alert";
 import { Clock, RefreshCw, CheckCircle2, XCircle, Database, HardDrive, Wifi, WifiOff } from "lucide-react";
 import { useI18n } from "../../hooks/useI18n";
 import { storageManager } from "../../services/storageManager";
-import type { StorageStatus, StorageEvent } from "../../types/storage";
+import type { StorageStatus, StorageEvent } from "@yyc3/database/storage";
 
 interface StorageSyncStatusProps {
   showDetails?: boolean;
