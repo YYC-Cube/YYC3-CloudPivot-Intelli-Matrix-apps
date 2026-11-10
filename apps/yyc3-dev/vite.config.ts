@@ -35,6 +35,8 @@ export default defineConfig({
   ].filter(Boolean),
   resolve: {
     alias: {
+      // P3：ui 原子唯一事实源 = @yyc3/ui（先于 @ 别名匹配）
+      '@/components/ui': path.resolve(__dirname, '../../packages/ui/src'),
       '@': path.resolve(__dirname, './src'),
     },
   },

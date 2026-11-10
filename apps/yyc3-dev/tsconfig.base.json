@@ -23,6 +23,7 @@
     "forceConsistentCasingInFileNames": true,
 
     "paths": {
+      "@/components/ui/*": ["../../packages/ui/src/*"],
       "@/*": ["./src/*"]
     }
   },
