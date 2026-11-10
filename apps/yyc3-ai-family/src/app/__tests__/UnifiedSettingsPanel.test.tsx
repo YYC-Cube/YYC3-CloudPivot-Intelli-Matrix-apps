@@ -69,7 +69,7 @@ vi.mock("../modules/shared/GlassCard", () => ({
     React.createElement("div", { className, "data-testid": "glass-card" }, children),
 }));
 
-vi.mock("../components/ui/alert-dialog", () => {
+vi.mock("@/components/ui/alert-dialog", () => {
   const createElement = React.createElement;
   return {
     AlertDialog: ({ children }: { children: React.ReactNode }) =>
@@ -93,7 +93,7 @@ vi.mock("../components/ui/alert-dialog", () => {
   };
 });
 
-vi.mock("../components/ui/progress", () => ({
+vi.mock("@/components/ui/progress", () => ({
   Progress: ({ value, className }: { value: number; className?: string }) =>
     React.createElement("div", { className, "data-testid": "progress", "aria-valuenow": value }),
 }));
