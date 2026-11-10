@@ -186,6 +186,9 @@ importers:
       '@yyc3/shared':
         specifier: link:../../packages/shared
         version: link:../../packages/shared
+      '@yyc3/ui':
+        specifier: link:../../packages/ui
+        version: link:../../packages/ui
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
