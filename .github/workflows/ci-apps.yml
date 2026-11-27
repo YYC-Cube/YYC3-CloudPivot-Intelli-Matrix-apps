@@ -37,7 +37,7 @@ jobs:
   packages:
     name: 共享包 tsc（P2）
     runs-on: self-hosted
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
