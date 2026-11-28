@@ -1,0 +1,27 @@
+# YYC³ 十应用家族 — Dependabot 分组配置（T1 恒久减负）
+# 策略：patch/minor 归组周更，绿测自动合并（dependabot-auto-merge.yml）；
+#       major 保持单独 PR 认真评审。
+#
+# 目录口径：仅 "/" + "/packages/*"，与 pnpm-workspace.yaml（Shape-2 形态裁决）
+# 保持一致——apps/* 当前为各应用自带嵌套 pnpm-workspace.yaml + pnpm-lock.yaml
+# 的独立 workspace（P2 迁移裁决前不入本 workspace，避免 454 包漂移红线），
+# Dependabot 同样不扫 apps/*，等 P2 逐应用迁移后再扩 directories。
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+      - "/packages/*"
+    schedule:
+      interval: "weekly"
+    groups:
+      patch-and-minor:
+        update-types: ["patch", "minor"]
+  # GitHub Actions 版本更新（ci-apps.yml）
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      patch-and-minor:
+        update-types: ["patch", "minor"]
