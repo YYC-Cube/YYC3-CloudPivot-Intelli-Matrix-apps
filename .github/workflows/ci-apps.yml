@@ -13,8 +13,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-apps-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-apps-${{ github.run_id }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
