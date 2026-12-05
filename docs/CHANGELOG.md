@@ -34,6 +34,7 @@ complexity: basic
 
 ### Docs
 - README 徽章体系四组制 / Mermaid 架构总览 / docs/ SSOT 类目补全 / 本 CHANGELOG 建立（PR：docs/readme-badges-20261205）。
+- 徽章可达性修正：私有仓下 shields 动态徽章（CI 状态 / last-commit / license）不渲染，CI 改静态真链 workflow `ci-apps.yml`（不伪造状态），license 改静态 MIT（API 实测 spdx_id），移除 last-commit 动态徽章；转公开后可恢复 live 徽章。
 
 ## 2026-11-27 → 2026-11-29
 
