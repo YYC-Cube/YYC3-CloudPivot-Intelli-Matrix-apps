@@ -9,14 +9,13 @@
 <!-- ═══════════════ 徽章体系 · 组① 品牌与仓库 ═══════════════ -->
 <p align="center">
   <a href="https://github.com/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-apps"><img src="https://img.shields.io/badge/YYC%C2%B3-Family-00d4ff?style=flat-square" alt="YYC³ Family"></a>
-  <a href="https://github.com/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-apps/commits"><img src="https://img.shields.io/github/last-commit/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-apps?style=flat-square" alt="Last Commit"></a>
-  <a href="https://github.com/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-apps/blob/main/LICENSE"><img src="https://img.shields.io/github/license/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-apps?style=flat-square" alt="License"></a>
+  <a href="https://github.com/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-apps/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-00d4ff?style=flat-square" alt="License: MIT"></a>
   <a href="https://github.com/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-apps/pulls"><img src="https://img.shields.io/badge/PRs-welcome-00d4ff?style=flat-square" alt="PRs Welcome"></a>
 </p>
 
-<!-- ═══════════════ 徽章体系 · 组② 构建与质量（CI = 真实 workflow ci-apps.yml） ═══════════════ -->
+<!-- ═══════════════ 徽章体系 · 组② 构建与质量（CI 链真实 workflow ci-apps.yml；私有仓动态徽章不渲染故为静态真链，不伪造状态） ═══════════════ -->
 <p align="center">
-  <a href="https://github.com/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-apps/actions/workflows/ci-apps.yml"><img src="https://img.shields.io/github/actions/workflow/status/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-apps/ci-apps.yml?branch=main&style=flat-square&label=CI%20Apps" alt="CI Apps"></a>
+  <a href="https://github.com/YYC-Cube/YYC3-CloudPivot-Intelli-Matrix-apps/actions/workflows/ci-apps.yml"><img src="https://img.shields.io/badge/CI-ci--apps.yml%20%E5%8D%81%E5%BA%94%E7%94%A8%E7%9F%A9%E9%98%B5-00d4ff?style=flat-square&logo=githubactions" alt="CI Apps"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/monorepo-v1.0.0-00d4ff?style=flat-square" alt="Monorepo Version"></a>
   <a href="docs/05-测试-测试指南.md"><img src="https://img.shields.io/badge/tests-Vitest%20%E5%85%A8%E9%87%8F%C2%B7CI%20%E7%9F%A9%E9%98%B5-6da75d?style=flat-square" alt="Tests"></a>
   <a href="docs/05-测试-测试指南.md#覆盖率口径"><img src="https://img.shields.io/badge/coverage-%E5%8F%A3%E5%BE%84%E8%A7%81%E6%B5%8B%E8%AF%95%E6%8C%87%E5%8D%97-6da75d?style=flat-square" alt="Coverage Policy"></a>
@@ -147,7 +146,7 @@ YYC3-CloudPivot-Intelli-Matrix-apps/
 | 层 | 内容 | 载体 |
 |---|---|---|
 | **资产层** | 家族顶图、矩阵全景图、项目截图集 | `public/yyc3-family.png` · `public/yyc3-matrix.png` · `public/YYC3-Matrix-项目截图-导航分类/` |
-| **徽章层** | 四组徽章制：①品牌与仓库（last-commit / license / PRs）→ ②构建与质量（CI / 版本 / 测试 / 覆盖率口径 / CHANGELOG）→ ③技术栈（React / Vite / TS / Electron / Vitest / Tailwind / pnpm / PWA）→ ④文档与治理（docs / contributing / CoC / security / developers），统一 `flat-square` 风格 | 本 README 顶部 · [shields.io](https://shields.io) |
+| **徽章层** | 四组徽章制：①品牌与仓库（license / PRs）→ ②构建与质量（CI / 版本 / 测试 / 覆盖率口径 / CHANGELOG）→ ③技术栈（React / Vite / TS / Electron / Vitest / Tailwind / pnpm / PWA）→ ④文档与治理（docs / contributing / CoC / security / developers），统一 `flat-square` 风格。CI 徽章链真实 workflow `.github/workflows/ci-apps.yml`（私有仓下动态状态徽章不渲染，采用静态真链不伪造状态；转公开后可换 shields/GitHub 原生 live 徽章） | 本 README 顶部 · [shields.io](https://shields.io) |
 | **主题层** | 多套主题预设（明暗双色板、单强调色），运行时可切换 | 各应用 `src/app/modules/dev/theme/theme-presets.ts` |
 | **交互层** | AI 浮窗助手（每应用必带）· 命令面板（CommandPalette）· PWA 安装提示 · 家族时钟（useClock）· 双语 i18n（zh-CN / en-US） | 各应用 `src/app/` |
 | **状态层** | 三级降级可视化：真连 → 样例（degraded 徽标）→ Mock，配置缺失回落默认值，永不硬崩 | 各应用数据链路 |
