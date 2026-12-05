@@ -2,7 +2,7 @@
   "name": "yyc3-ai-family",
   "version": "1.0.0",
   "description": "YYC³ AI Family · 八魂归一的家庭智能中枢 —— 从 YYC³ CloudPivot Intelli-Matrix 拆分的独立运营应用",
-  "main": "dist-electron/main.js",
+  "main": "dist-electron/electron/main.js",
   "author": "YanYuCloudCube Team <admin@0379.email>",
   "license": "MIT",
   "repository": {
@@ -144,8 +144,8 @@
     "@vitejs/plugin-react": "^5.1.4",
     "@vitest/coverage-v8": "^4.1.4",
     "concurrently": "^9.2.1",
-    "electron": "^41.1.1",
-    "electron-builder": "^26.8.1",
+    "electron": "^42.11.18",
+    "electron-builder": "^26.18.1",
     "esbuild": "^0.28.0",
     "eslint": "^10.2.0",
     "eslint-plugin-react": "^7.37.5",
@@ -221,9 +221,6 @@
       ],
       "icon": "public/yyc3-icons/macOS/512.png",
       "artifactName": "${productName}-${version}-win-${arch}.${ext}",
-      "signingHashAlgorithms": [
-        "sha256"
-      ],
       "requestedExecutionLevel": "asInvoker"
     },
     "linux": {
